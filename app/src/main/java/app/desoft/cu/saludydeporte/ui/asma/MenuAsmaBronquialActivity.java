@@ -66,58 +66,58 @@ public class MenuAsmaBronquialActivity extends AppCompatActivity {
                 if (position==0) {
                     //clicked Concepto de asma bronquial
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, ConceptoAsmaActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, ConceptoAsmaActivity.class));
 
                 }else if (position==1) {
                     //clicked Clasificación en cuanto a la evolución clínica
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, EvolucionClinicaAsmaActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, EvolucionClinicaAsmaActivity.class));
 
                 }else if (position==2) {
                     //clicked La edad de comienzo de la enfermedad
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, ComienzoEnfermedadActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, ComienzoEnfermedadActivity.class));
 
                 }else if (position==3) {
                     //clicked Aspecto para el tratamiento de asmáticos
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, TratamientoAsmaticoActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, TratamientoAsmaticoActivity.class));
 
                 }else if (position==4) {
                     //clicked Etapas del programa
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, EtapasProgramaAsmaActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, EtapasProgramaAsmaActivity.class));
 
                 }else if (position==5) {
                     //clicked Objetivos generales y específicos
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, ObjetivoGeneralAsmaActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, ObjetivoGeneralAsmaActivity.class));
 
 
                 }else if (position==6) {
                     //clicked Objetivo y contenido del programa
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, ObjetivoContenidoAsmaActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, ObjetivoContenidoAsmaActivity.class));
 
                 }else if (position==7) {
                     //clicked Agentes o factores estimulantes y desencadenantes de las crisis de asma
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, AgentesFactoresAsmaActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, AgentesFactoresAsmaActivity.class));
 
                 }else if (position==8) {
                     //clicked Ejercicio físico con riesgo
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, EjercicioRiesgoAsmaActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, EjercicioRiesgoAsmaActivity.class));
 
                 }else if (position==9) {
                     //clicked Orientaciones metodológicas
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, OrientacionesMetodologicasAsmaActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, OrientacionesMetodologicasAsmaActivity.class));
 
                 }else if (position==10) {
                     //clicked Ejercicios Recomendados
 
-                    startActivity(new Intent(MenuAsmaBronquialActivity.this, EjerciciosRecomendadoAsmaActivity.class));
+                    openSection(new Intent(MenuAsmaBronquialActivity.this, EjerciciosRecomendadoAsmaActivity.class));
 
                 }else {
                 }
@@ -128,5 +128,10 @@ public class MenuAsmaBronquialActivity extends AppCompatActivity {
 
     private int dpMenu(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void openSection(Intent intent) {
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }
