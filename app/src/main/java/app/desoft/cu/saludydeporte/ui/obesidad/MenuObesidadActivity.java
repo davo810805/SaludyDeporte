@@ -9,25 +9,11 @@ import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.BeneficiosAFAsmaBronquialActivity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.BeneficiosAFDiabetesActivity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.BeneficiosAFObesidadActivity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.BeneficiosActividadFIsicaPrevencionActivity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.BeneficiosActividadFisica02Activity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.BeneficiosActividadFisicaActivity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.BeneficiosEnfermedadesEndocrinasActivity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.BeneficiosHiertensionArterialActivity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.BeneficiosPreventivosActivity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.MenuActividadSaludActivity;
-import app.desoft.cu.saludydeporte.ui.actividad_salud.QueEsActFisActivity;
 
 public class MenuObesidadActivity extends AppCompatActivity {
 
@@ -63,7 +49,7 @@ public class MenuObesidadActivity extends AppCompatActivity {
 
 
 
-        ArrayAdapter arrayAdapter = new ArrayAdapter(getApplicationContext(),android.R.layout.simple_list_item_1,list);
+        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, list);
         listView.setAdapter(arrayAdapter);
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
