@@ -13,6 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Calendar;
@@ -39,6 +40,7 @@ public class PlanEjercicioActivity extends AppCompatActivity {
         progressText = findViewById(R.id.textProgresoSemanal);
         daysContainer = findViewById(R.id.containerDias);
         Button save = findViewById(R.id.btnGuardarPlan);
+        Button clear = findViewById(R.id.btnBorrarPlan);
 
         Calendar calendar = Calendar.getInstance();
         weekKey = String.format(Locale.ROOT, "%d_%d", calendar.getWeekYear(),
@@ -46,6 +48,7 @@ public class PlanEjercicioActivity extends AppCompatActivity {
         loadPlan();
         buildDayRows();
         save.setOnClickListener(v -> savePlan());
+        clear.setOnClickListener(v -> confirmClearPlan());
         updateProgress();
     }
 
@@ -169,6 +172,25 @@ public class PlanEjercicioActivity extends AppCompatActivity {
                 .putString("activity", activity).putInt("goal", goal).apply();
         Toast.makeText(this, "Plan semanal guardado", Toast.LENGTH_SHORT).show();
         updateProgress();
+    }
+
+    private void confirmClearPlan() {
+        new AlertDialog.Builder(this)
+                .setTitle("Borrar mi plan")
+                .setMessage("Se eliminarán la actividad, la meta y los registros semanales guardados. ¿Deseas continuar?")
+                .setNegativeButton("Cancelar", (dialog, which) -> dialog.dismiss())
+                .setPositiveButton("Borrar", (dialog, which) -> clearPlan())
+                .show();
+    }
+
+    private void clearPlan() {
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().clear().apply();
+        activityInput.setText("");
+        goalInput.setText("");
+        daysContainer.removeAllViews();
+        buildDayRows();
+        updateProgress();
+        Toast.makeText(this, "Plan y registros borrados", Toast.LENGTH_SHORT).show();
     }
 
     private void updateProgress() {
