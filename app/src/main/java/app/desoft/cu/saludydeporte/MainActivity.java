@@ -58,6 +58,12 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         navigationView.setNavigationItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.nav_plan_ejercicio) {
+                startActivity(new Intent(MainActivity.this,
+                        app.desoft.cu.saludydeporte.ui.plan.PlanEjercicioActivity.class));
+                drawer.closeDrawers();
+                return true;
+            }
             if (item.getItemId() == R.id.nav_ayuda) {
                 startActivity(new Intent(MainActivity.this, AyudaActivity.class));
                 drawer.closeDrawers();
