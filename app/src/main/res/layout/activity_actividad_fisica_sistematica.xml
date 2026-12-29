@@ -81,8 +81,11 @@
 
             <ImageView
                 android:id="@+id/imageView9"
-                android:layout_width="380dp"
-                android:layout_height="200dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxHeight="200dp"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
                 android:layout_gravity="center"
                 app:srcCompat="@drawable/tabla_actividad_fisica_sistematica" />
 
@@ -97,7 +100,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="10dp"
                 android:text="@string/actividad_fs_texto2"
-                android:textSize="20dp"
+                android:textSize="20sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
