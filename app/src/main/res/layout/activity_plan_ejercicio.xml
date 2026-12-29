@@ -83,6 +83,23 @@
             android:text="Guardar mi plan"
             android:textAllCaps="false"
             android:backgroundTint="@color/verdeoscuro" />
+        <Button
+            android:id="@+id/btnBorrarPlan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Borrar mi plan"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/azuloscuro" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:background="@android:color/white"
+            android:text="Cómo utilizar este plan: escribe la actividad que deseas realizar y tu meta semanal en minutos. Marca los días que piensas entrenar, anota los minutos realizados y activa «Hecho» al completar cada sesión. Pulsa «Guardar mi plan» para conservar tu planificación. Puedes borrar el plan y sus registros con el botón anterior."
+            android:textColor="@color/azulmasoscuro"
+            android:textSize="14sp" />
         <TextView
             android:id="@+id/textProgresoSemanal"
             android:layout_width="match_parent"
