@@ -63,7 +63,8 @@ public final class CalculadoraSalud {
     /** Devuelve null si los datos están fuera de rango. */
     public static ResultadoImc calcularImc(double pesoKg, double estaturaCm) {
         double m = estaturaCm / 100.0;
-        if (pesoKg < 20.0 || pesoKg > 500.0 || m < 0.9 || m > 2.5) return null;
+        if (!Double.isFinite(pesoKg) || !Double.isFinite(estaturaCm)
+                || pesoKg < 20.0 || pesoKg > 500.0 || m < 0.9 || m > 2.5) return null;
         double imc = pesoKg / (m * m);
         CategoriaImc cat;
         if (imc < 18.5) cat = CategoriaImc.BAJO_PESO;
@@ -79,7 +80,8 @@ public final class CalculadoraSalud {
 
     /** Cintura y cadera en la misma unidad (aquí cm). Devuelve null si están fuera de rango. */
     public static ResultadoIcc calcularIcc(double cinturaCm, double caderaCm, Sexo sexo) {
-        if (cinturaCm < 40.0 || cinturaCm > 250.0 || caderaCm < 50.0 || caderaCm > 250.0) return null;
+        if (sexo == null || !Double.isFinite(cinturaCm) || !Double.isFinite(caderaCm)
+                || cinturaCm < 40.0 || cinturaCm > 250.0 || caderaCm < 50.0 || caderaCm > 250.0) return null;
         double icc = cinturaCm / caderaCm;
         double bajoHasta, altoDesde;
         String referencia;
