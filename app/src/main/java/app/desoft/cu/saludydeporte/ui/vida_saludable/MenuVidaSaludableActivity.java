@@ -35,8 +35,8 @@ public class MenuVidaSaludableActivity extends AppCompatActivity {
         list.add("\nMensaje educativo para los usuarios\n\n");
         InteractiveMenuAdapter menuAdapter = new InteractiveMenuAdapter(this, list);
         listView.setAdapter(menuAdapter);
-        listView.setDivider(null);
-        listView.setDividerHeight(0);
+        listView.setDivider(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        listView.setDividerHeight(dpMenu(8));
         listView.setSelector(android.R.color.transparent);
         listView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         listView.setPadding(0, dpMenu(6), 0, dpMenu(12));
