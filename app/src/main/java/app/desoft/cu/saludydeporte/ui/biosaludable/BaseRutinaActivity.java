@@ -19,6 +19,13 @@ import app.desoft.cu.saludydeporte.R;
  */
 public abstract class BaseRutinaActivity extends AppCompatActivity {
 
+    private static final String STATE_ELAPSED = "rutina_elapsed";
+    private static final String STATE_RUNNING = "rutina_running";
+
+    private Chronometer chronometer;
+    private long elapsedMillis = 0L;
+    private boolean running = false;
+
     protected abstract int getLayoutResId();
 
     @Override
@@ -33,19 +40,57 @@ public abstract class BaseRutinaActivity extends AppCompatActivity {
             return insets;
         });
 
-        Chronometer chronometer = findViewById(R.id.chronometerRutina);
+        chronometer = findViewById(R.id.chronometerRutina);
         Button start = findViewById(R.id.btnIniciarRutina);
         Button pause = findViewById(R.id.btnPausarRutina);
         Button reset = findViewById(R.id.btnReiniciarRutina);
 
-        chronometer.setBase(SystemClock.elapsedRealtime());
-        chronometer.setFormat("Tiempo: %s");
+        if (savedInstanceState != null) {
+            elapsedMillis = savedInstanceState.getLong(STATE_ELAPSED, 0L);
+            running = savedInstanceState.getBoolean(STATE_RUNNING, false);
+        }
 
-        start.setOnClickListener(v -> chronometer.start());
-        pause.setOnClickListener(v -> chronometer.stop());
+        chronometer.setFormat("Tiempo: %s");
+        updateChronometerBase();
+        if (running) {
+            chronometer.start();
+        }
+
+        start.setOnClickListener(v -> {
+            if (!running) {
+                updateChronometerBase();
+                chronometer.start();
+                running = true;
+            }
+        });
+
+        pause.setOnClickListener(v -> {
+            if (running) {
+                elapsedMillis = SystemClock.elapsedRealtime() - chronometer.getBase();
+                chronometer.stop();
+                running = false;
+            }
+        });
+
         reset.setOnClickListener(v -> {
             chronometer.stop();
-            chronometer.setBase(SystemClock.elapsedRealtime());
+            elapsedMillis = 0L;
+            running = false;
+            updateChronometerBase();
         });
+    }
+
+    private void updateChronometerBase() {
+        chronometer.setBase(SystemClock.elapsedRealtime() - elapsedMillis);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        if (running && chronometer != null) {
+            elapsedMillis = SystemClock.elapsedRealtime() - chronometer.getBase();
+        }
+        outState.putLong(STATE_ELAPSED, elapsedMillis);
+        outState.putBoolean(STATE_RUNNING, running);
+        super.onSaveInstanceState(outState);
     }
 }
