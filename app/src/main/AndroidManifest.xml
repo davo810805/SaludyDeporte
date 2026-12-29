@@ -676,7 +676,7 @@
             android:name=".ui.calculadora.CalculadoraActivity"
             android:exported="false"
             android:label="@string/calculadora"
-            android:parentActivityName=".ui.calculadora.CalculadoraActivity"
+            android:parentActivityName=".MainActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name=".ui.nutricion.MenuNutricionActivity"
