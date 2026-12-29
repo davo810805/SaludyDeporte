@@ -16,6 +16,32 @@ public class CalculadoraSaludTest {
     }
 
     @Test
+    public void calcularImcEnSobrepesoNoIndicaQueDebeSalirDeObesidad() {
+        double estatura = 170.0;
+        double peso = 28.5 * Math.pow(estatura / 100.0, 2);
+        CalculadoraSalud.ResultadoImc resultado =
+                CalculadoraSalud.calcularImc(peso, estatura);
+
+        assertNotNull(resultado);
+        assertEquals(CalculadoraSalud.CategoriaImc.SOBREPESO, resultado.categoria);
+        assertTrue(resultado.imc < 30.0);
+        assertTrue(resultado.bajarParaSalirDeObesidadKg < 0.0);
+    }
+
+    @Test
+    public void calcularImcEnObesidadCalculaCuantoBajarParaSalirDelRango() {
+        double estatura = 170.0;
+        double peso = 31.0 * Math.pow(estatura / 100.0, 2);
+        CalculadoraSalud.ResultadoImc resultado =
+                CalculadoraSalud.calcularImc(peso, estatura);
+
+        assertNotNull(resultado);
+        assertEquals(CalculadoraSalud.CategoriaImc.OBESIDAD_1, resultado.categoria);
+        assertTrue(resultado.imc >= 30.0);
+        assertTrue(resultado.bajarParaSalirDeObesidadKg > 0.0);
+    }
+
+    @Test
     public void calcularImcRechazaValoresNoFinitos() {
         assertNull(CalculadoraSalud.calcularImc(Double.NaN, 170.0));
         assertNull(CalculadoraSalud.calcularImc(70.0, Double.POSITIVE_INFINITY));
