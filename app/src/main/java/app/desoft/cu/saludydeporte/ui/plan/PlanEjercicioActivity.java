@@ -1,7 +1,9 @@
 package app.desoft.cu.saludydeporte.ui.plan;
 
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -18,15 +20,13 @@ import java.util.Locale;
 
 import app.desoft.cu.saludydeporte.R;
 
-/** Plan semanal personalizable; el usuario define su actividad y su propia meta. */
+/** Plan semanal personalizable con registro diario y minutos completados. */
 public class PlanEjercicioActivity extends AppCompatActivity {
     private static final String PREFS = "plan_ejercicio_semanal";
     private static final String[] DAYS = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
     private EditText activityInput, goalInput;
     private TextView progressText;
     private LinearLayout daysContainer;
-    private final CheckBox[] planned = new CheckBox[7];
-    private final CheckBox[] completed = new CheckBox[7];
     private String weekKey;
 
     @Override protected void onCreate(Bundle state) {
@@ -60,10 +60,11 @@ public class PlanEjercicioActivity extends AppCompatActivity {
         android.content.SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
         for (int i = 0; i < DAYS.length; i++) {
             final int day = i;
+            String base = weekKey + "_day_" + i;
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(4, 6, 4, 6);
+            row.setPadding(2, 6, 2, 6);
 
             CheckBox plan = new CheckBox(this);
             plan.setText(DAYS[i]);
@@ -71,17 +72,29 @@ public class PlanEjercicioActivity extends AppCompatActivity {
             plan.setLayoutParams(new LinearLayout.LayoutParams(0,
                     LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
+            EditText minutes = new EditText(this);
+            minutes.setInputType(InputType.TYPE_CLASS_NUMBER);
+            minutes.setSingleLine(true);
+            minutes.setTextSize(14);
+            minutes.setHint("min");
+            minutes.setGravity(Gravity.CENTER);
+            minutes.setEms(3);
+            minutes.setContentDescription("Minutos realizados " + DAYS[i]);
+            minutes.setText(String.valueOf(p.getInt(base + "_minutes", 0)));
+            minutes.setEnabled(p.getBoolean(base + "_planned", false));
+
             CheckBox done = new CheckBox(this);
-            done.setText("Realizado");
+            done.setText("Hecho");
             done.setTextColor(getColor(R.color.verdeoscuro));
             done.setEnabled(false);
 
-            String base = weekKey + "_day_" + i;
             plan.setChecked(p.getBoolean(base + "_planned", false));
             done.setChecked(p.getBoolean(base + "_done", false));
             done.setEnabled(plan.isChecked());
+
             plan.setOnCheckedChangeListener((button, checked) -> {
                 done.setEnabled(checked);
+                minutes.setEnabled(checked);
                 if (!checked) done.setChecked(false);
                 p.edit().putBoolean(base + "_planned", checked)
                         .putBoolean(base + "_done", checked && done.isChecked()).apply();
@@ -93,9 +106,22 @@ public class PlanEjercicioActivity extends AppCompatActivity {
                     updateProgress();
                 }
             });
-            planned[i] = plan;
-            completed[i] = done;
+            minutes.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    int value = 0;
+                    try {
+                        if (s.length() > 0) value = Math.min(Integer.parseInt(s.toString()), 1440);
+                    } catch (NumberFormatException ignored) { }
+                    p.edit().putInt(base + "_minutes", value).apply();
+                    updateProgress();
+                }
+                @Override public void afterTextChanged(Editable s) { }
+            });
+
             row.addView(plan);
+            row.addView(minutes, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
             row.addView(done);
             daysContainer.addView(row);
             View divider = new View(this);
@@ -128,20 +154,26 @@ public class PlanEjercicioActivity extends AppCompatActivity {
 
     private void updateProgress() {
         android.content.SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
-        int selected = 0, done = 0;
+        int selected = 0, done = 0, totalMinutes = 0;
         for (int i = 0; i < DAYS.length; i++) {
             String base = weekKey + "_day_" + i;
             if (p.getBoolean(base + "_planned", false)) {
                 selected++;
-                if (p.getBoolean(base + "_done", false)) done++;
+                if (p.getBoolean(base + "_done", false)) {
+                    done++;
+                    totalMinutes += p.getInt(base + "_minutes", 0);
+                }
             }
         }
         int goal = p.getInt("goal", 0);
         String activity = p.getString("activity", "");
         String detail = activity.isEmpty() ? "Aún no has definido una actividad." : "Actividad: " + activity;
         String target = goal > 0 ? "Meta semanal: " + goal + " minutos." : "Define tu meta semanal en minutos.";
-        progressText.setText(detail + "\n" + target + "\nDías completados: " + done + " de " + selected
-                + " planificados esta semana.");
+        String time = goal > 0 ? "Tiempo completado: " + totalMinutes + " de " + goal
+                + " min (" + Math.min(100, totalMinutes * 100 / goal) + "%)." :
+                "Tiempo completado: " + totalMinutes + " min.";
+        progressText.setText(detail + "\n" + target + "\n" + time
+                + "\nDías completados: " + done + " de " + selected + " planificados esta semana.");
     }
 
     @Override public boolean onSupportNavigateUp() {
