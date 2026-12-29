@@ -12,14 +12,14 @@
 
     <ScrollView
         android:id="@+id/scrollView16"
-        android:layout_width="390dp"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         app:layout_constraintTop_toTopOf="parent"
         android:layout_marginTop="8dp"
-        android:layout_marginLeft="15dp"
-        app:layout_constraintLeft_toLeftOf="parent"
+        android:layout_marginStart="8dp"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="0dp">
+        android:layout_marginBottom="8dp" app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -32,7 +32,7 @@
             <!-- Aqui comienza el texto -->
             <TextView
                 android:id="@+id/textView53"
-                android:layout_width="346dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:layout_marginLeft="8dp"
@@ -40,7 +40,7 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/aspectos_controlar_ob_title"
                 android:textColor="@color/verdemasoscuro"
-                android:textSize="26dp"
+                android:textSize="26sp"
                 android:textStyle="bold"
                 android:textAlignment="center"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -69,7 +69,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="10dp"
                 android:text="@string/aspectos_controlar_ob_texto"
-                android:textSize="20dp"
+                android:textSize="20sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
