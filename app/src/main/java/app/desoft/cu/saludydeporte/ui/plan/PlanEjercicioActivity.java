@@ -136,6 +136,9 @@ public class PlanEjercicioActivity extends AppCompatActivity {
                         if (s.length() > 0) value = Math.min(Integer.parseInt(s.toString()), 1440);
                     } catch (NumberFormatException ignored) { }
                     p.edit().putInt(base + "_minutes", value).apply();
+                    if (value <= 0 && done.isChecked()) {
+                        done.setChecked(false);
+                    }
                     updateProgress();
                 }
                 @Override public void afterTextChanged(Editable s) { }
