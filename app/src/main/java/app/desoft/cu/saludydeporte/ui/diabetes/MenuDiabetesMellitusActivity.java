@@ -73,68 +73,68 @@ public class MenuDiabetesMellitusActivity extends AppCompatActivity {
                 if (position==0) {
                     //clicked Concepto de diabetes mellitus
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, ConceptoDiabetesMellitusActivity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, ConceptoDiabetesMellitusActivity.class));
 
                 }else if (position==1) {
                     //clicked Que es diabetes tipo (I) o insulinodependientes
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, DiabetesTipo1Activity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, DiabetesTipo1Activity.class));
 
                 }else if (position==2) {
                     //clicked Características diabetes tipo (I) o insulinodependientes
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, CaracteristicasTipo1Activity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, CaracteristicasTipo1Activity.class));
 
                 }else if (position==3) {
                     //clicked Que es diabetes tipo (II) insulinodependientes
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, DiabetesTipo2Activity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, DiabetesTipo2Activity.class));
 
                 }else if (position==4) {
                     //clicked Características diabetes tipo (II) no insulinodependientes
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, CaracteristicasTipo2Activity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, CaracteristicasTipo2Activity.class));
 
                 }else if (position==5) {
                     //clicked Actividad física y su base fisiológica
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, ActividadFisicaDiabeticoActivity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, ActividadFisicaDiabeticoActivity.class));
 
 
                 }else if (position==6) {
                     //clicked Beneficios de la actividad física
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, Beneficios_AF_DiabeticoActivity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, Beneficios_AF_DiabeticoActivity.class));
 
                 }else if (position==7) {
                     //clicked Objetivos Generales del diabético
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, ObjetivosGeneralesDiabeticoActivity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, ObjetivosGeneralesDiabeticoActivity.class));
 
                 }else if (position==8) {
                     //clicked Indicaciones metodológicas para la práctica del ejercicio físico
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, IndicacionesMDiabeticoActivity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, IndicacionesMDiabeticoActivity.class));
 
                 }else if (position==9) {
                     //clicked Efecto agudo del ejercicio físico en el diabético
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, EfectoAgudoDiabeticoActivity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, EfectoAgudoDiabeticoActivity.class));
 
                 }else if (position==10) {
                     //clicked Efecto del entrenamiento en el diabético
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, EntrenamientoDiabeticoActivity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, EntrenamientoDiabeticoActivity.class));
 
                 }else if (position==11) {
                     //clicked Que tener siempre en cuenta un diabético
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, TenerEncuentaDiabeticoActivity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, TenerEncuentaDiabeticoActivity.class));
 
                 }else if (position==12) {
                     //clicked Ejercicios Recomendados para un diabético
 
-                    startActivity(new Intent(MenuDiabetesMellitusActivity.this, EjerciciosRecomendadosDiabeticoActivity.class));
+                    openSection(new Intent(MenuDiabetesMellitusActivity.this, EjerciciosRecomendadosDiabeticoActivity.class));
 
                 }else {
                 }
@@ -145,5 +145,10 @@ public class MenuDiabetesMellitusActivity extends AppCompatActivity {
 
     private int dpMenu(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void openSection(Intent intent) {
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }
