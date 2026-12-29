@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/hueso"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mi plan semanal de actividad física"
+            android:textColor="@color/azuloscuro"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingBottom="8dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Personaliza tu actividad, establece una meta propia y marca los días que planeas realizarla."
+            android:textColor="@color/azulmasoscuro"
+            android:textSize="15sp"
+            android:paddingBottom="14dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tipo de actividad"
+            android:textColor="@color/azuloscuro"
+            android:textStyle="bold" />
+        <EditText
+            android:id="@+id/inputTipoActividad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ej. caminar, bicicleta, ejercicios"
+            android:inputType="textCapSentences"
+            android:singleLine="true"
+            android:textColor="@color/azulmasoscuro"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Meta semanal (minutos)"
+            android:textColor="@color/azuloscuro"
+            android:textStyle="bold" />
+        <EditText
+            android:id="@+id/inputMetaSemanal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Escribe tu meta"
+            android:inputType="number"
+            android:singleLine="true"
+            android:textColor="@color/azulmasoscuro"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Organiza tus días"
+            android:textColor="@color/azuloscuro"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Marca el día que planificas y activa «Realizado» cuando completes la actividad."
+            android:textColor="@color/azulmasoscuro"
+            android:textSize="14sp"
+            android:paddingBottom="6dp" />
+        <LinearLayout
+            android:id="@+id/containerDias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <Button
+            android:id="@+id/btnGuardarPlan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Guardar mi plan"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/verdeoscuro" />
+        <TextView
+            android:id="@+id/textProgresoSemanal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@android:color/white"
+            android:padding="14dp"
+            android:textColor="@color/azuloscuro"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Nota: adapta la actividad y la meta a tus capacidades y condición de salud. Si tienes una enfermedad o dudas sobre qué ejercicio realizar, solicita orientación a un profesional de salud."
+            android:textColor="@color/azulmasoscuro"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>
