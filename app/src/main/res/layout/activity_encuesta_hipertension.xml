@@ -14,97 +14,104 @@
     tools:context=".ui.encuestas.EncuestaHipertensionActivity">
 
 
-    <TextView
+        <ScrollView
+        android:id="@+id/question_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentTop="true"
+        android:layout_above="@id/imageView14"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/question"
         android:layout_marginTop="0dp"
         android:textSize="20sp"
         android:id="@+id/label_question_hipertension" />
-
-    <TextView
+        
+        <TextView
         android:id="@+id/progress_question_hipertension"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/label_question_hipertension"
         android:layout_marginTop="5dp"
         android:text="Pregunta 1"
         android:textColor="?attr/colorPrimary"
         android:textSize="14sp"
         android:textStyle="bold" />
-
-    <TextView
+        
+        <TextView
         android:text="TextView"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/text_question_hipertension"
         android:textSize="18sp"
         android:textColor="?android:attr/textColorPrimary"
-        android:layout_marginTop="8dp"
-        android:layout_below="@id/progress_question_hipertension"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentEnd="true" />
-
-    <View
+        android:layout_marginTop="8dp" />
+        
+        <View
         android:id="@+id/ruler_asma"
-        android:layout_below="@id/text_question_hipertension"
         android:layout_marginTop="10dp"
         android:background="#813e3e3e"
         android:layout_height="1dp"
         android:layout_width="match_parent"
         />
-
-    <RadioGroup
+        
+        <RadioGroup
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:id="@+id/answer_group_hipertension"
-        android:layout_below="@+id/ruler_asma"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentEnd="true">
-
+        android:id="@+id/answer_group_hipertension">
+        
         <RadioButton
-            android:text="RadioButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:id="@+id/answer1_hipertension"
-            android:layout_weight="1" />
-
+        android:text="RadioButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:id="@+id/answer1_hipertension"
+        android:layout_weight="1" />
+        
         <RadioButton
-            android:text="RadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:id="@+id/answer2_hipertension"
-            android:layout_weight="1" />
-
+        android:text="RadioButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:id="@+id/answer2_hipertension"
+        android:layout_weight="1" />
+        
         <RadioButton
-            android:text="RadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:id="@+id/answer3_hipertension"
-            android:layout_weight="1" />
-
+        android:text="RadioButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:id="@+id/answer3_hipertension"
+        android:layout_weight="1" />
+        
         <RadioButton
-            android:text="RadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:id="@+id/answer4_hipertension"
-            android:layout_weight="1" />
-    </RadioGroup>
+        android:text="RadioButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:id="@+id/answer4_hipertension"
+        android:layout_weight="1" />
+        </RadioGroup>
+        </LinearLayout>
+    </ScrollView>
 
     <Button
         android:text="@string/next"
@@ -142,7 +149,7 @@
         android:layout_above="@+id/btn_check_hipertension"
         android:layout_alignParentStart="true"
         android:layout_marginStart="3dp"
-        android:layout_marginBottom="73dp"
+        android:layout_marginBottom="8dp"
         app:srcCompat="@drawable/encuesta" />
 
 

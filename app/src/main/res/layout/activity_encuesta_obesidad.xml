@@ -13,99 +13,104 @@
     android:paddingTop="@dimen/activity_vertical_margin"
     tools:context=".ui.encuestas.EncuestaObesidadActivity">
 
-    <TextView
+        <ScrollView
+        android:id="@+id/question_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentTop="true"
+        android:layout_above="@id/imageView14"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="0dp"
         android:text="@string/question"
         android:textSize="20sp"
         android:id="@+id/label_question" />
-
-    <TextView
+        
+        <TextView
         android:id="@+id/progress_question"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/label_question"
         android:layout_marginTop="5dp"
         android:text="Pregunta 1"
         android:textColor="?attr/colorPrimary"
         android:textSize="14sp"
         android:textStyle="bold" />
-
-    <TextView
+        
+        <TextView
         android:text="TextView"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/text_question"
         android:textSize="18sp"
         android:textColor="?android:attr/textColorPrimary"
-        android:layout_marginTop="8dp"
-        android:layout_below="@id/progress_question"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentEnd="true" />
-
-    <View
+        android:layout_marginTop="8dp" />
+        
+        <View
         android:id="@+id/ruler"
-        android:layout_below="@id/text_question"
         android:layout_marginTop="10dp"
         android:background="#813e3e3e"
         android:layout_height="1dp"
         android:layout_width="match_parent"
         />
-
-    <RadioGroup
+        
+        <RadioGroup
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/ruler"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentEnd="true"
         android:layout_marginTop="10dp"
         android:id="@+id/answer_group">
-
+        
         <RadioButton
-            android:text="RadioButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:id="@+id/answer1"
-            android:layout_weight="1" />
-
+        android:text="RadioButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:id="@+id/answer1"
+        android:layout_weight="1" />
+        
         <RadioButton
-            android:text="RadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:id="@+id/answer2"
-            android:layout_weight="1" />
-
+        android:text="RadioButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:id="@+id/answer2"
+        android:layout_weight="1" />
+        
         <RadioButton
-            android:text="RadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:id="@+id/answer3"
-            android:layout_weight="1" />
-
+        android:text="RadioButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:id="@+id/answer3"
+        android:layout_weight="1" />
+        
         <RadioButton
-            android:text="RadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:id="@+id/answer4"
-            android:layout_weight="1" />
-    </RadioGroup>
+        android:text="RadioButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:id="@+id/answer4"
+        android:layout_weight="1" />
+        </RadioGroup>
+        </LinearLayout>
+    </ScrollView>
 
     <Button
         android:text="@string/next"
@@ -143,7 +148,7 @@
         android:layout_above="@+id/btn_check"
         android:layout_alignParentStart="true"
         android:layout_marginStart="3dp"
-        android:layout_marginBottom="73dp"
+        android:layout_marginBottom="8dp"
         app:srcCompat="@drawable/encuesta" />
 
 </RelativeLayout>
