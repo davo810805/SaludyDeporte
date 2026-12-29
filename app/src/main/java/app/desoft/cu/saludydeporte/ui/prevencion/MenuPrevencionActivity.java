@@ -1,0 +1,92 @@
+package app.desoft.cu.saludydeporte.ui.prevencion;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import app.desoft.cu.saludydeporte.R;
+import app.desoft.cu.saludydeporte.ui.nutricion.CuadroComparativoActivity;
+
+public class MenuPrevencionActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_menu_prevencion);
+
+        ListView listView = (ListView) findViewById(R.id.listview);
+
+        List<String> list = new ArrayList<>();
+        list.add("\nRecomendaciones generales para practicar actividad física de forma segura\n");
+        list.add("\nCuándo se debe detener la actividad física\n");
+        list.add("\nPrevención y señales de alarma en personas con obesidad\n");
+        list.add("\nPrevención y señales de alarma en personas con diabetes mellitus\n");
+        list.add("\nPrevención y señales de alarma en personas con hipertensión arterial\n");
+        list.add("\nPrevención y señales de alarma en personas con asma\n");
+        list.add("\nCuadro comparativo de las principales señales de alarma\n");
+        list.add("\nMensaje educativo final para los usuarios de la aplicación\n\n");
+
+
+        ArrayAdapter arrayAdapter = new ArrayAdapter(getApplicationContext(),android.R.layout.simple_list_item_1,list);
+        listView.setAdapter(arrayAdapter);
+
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                if (position==0) {
+                    //clicked Recomendaciones generales para practicar actividad física de forma segura
+
+                     startActivity(new Intent(MenuPrevencionActivity.this, RecomendacionesGeneralesActivity.class));
+
+                }else if (position==1) {
+                    //clicked Cuándo se debe detener la actividad física
+
+                    startActivity(new Intent(MenuPrevencionActivity.this, DetenerActividadFisicaActivity.class));
+
+                }else if (position==2) {
+                    //clicked Prevención y señales de alarma en personas con obesidad
+
+                    startActivity(new Intent(MenuPrevencionActivity.this, AlarmaObesidadActivity.class));
+
+                }else if (position==3) {
+                    //clicked Prevención y señales de alarma en personas con diabetes mellitus
+
+                    startActivity(new Intent(MenuPrevencionActivity.this, AlarmaDiabetesActivity.class));
+
+                }else if (position==4) {
+                    //clicked Prevención y señales de alarma en personas con hipertensión arterial
+
+                    startActivity(new Intent(MenuPrevencionActivity.this, AlarmaHipertensosActivity.class));
+
+                }else if (position==5) {
+                    //clicked Prevención y señales de alarma en personas con asma
+
+                    startActivity(new Intent(MenuPrevencionActivity.this, AlarmaAsmaActivity.class));
+
+                }else if (position==6) {
+                    //clicked Cuadro comparativo de las principales señales de alarma
+
+                    startActivity(new Intent(MenuPrevencionActivity.this, CuadroComparativoActivity.class));
+
+                }else if (position==7) {
+                    //clicked Mensaje educativo final para los usuarios de la aplicación
+
+                    startActivity(new Intent(MenuPrevencionActivity.this, MensajePrevencionActivity.class));
+
+                }else {
+                }
+            }
+
+        });
+    }
+}

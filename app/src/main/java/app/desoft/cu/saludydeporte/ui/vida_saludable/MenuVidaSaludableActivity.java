@@ -1,0 +1,88 @@
+package app.desoft.cu.saludydeporte.ui.vida_saludable;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import app.desoft.cu.saludydeporte.R;
+
+public class MenuVidaSaludableActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_menu_vida_saludable);
+
+        ListView listView = (ListView) findViewById(R.id.listview);
+
+        List<String> list = new ArrayList<>();
+        list.add("\nDescanso y sueño\n");
+        list.add("\nControl del estrés\n");
+        list.add("\nEvitar el tabaquismo\n");
+        list.add("\nEvitar el sedentarismo\n");
+        list.add("\nActividad física sistemática\n");
+        list.add("\nAutocuidado y responsabilidad individual\n\n");
+        list.add("\nMensaje educativo para los usuarios\n\n");
+
+        ArrayAdapter arrayAdapter = new ArrayAdapter(getApplicationContext(),android.R.layout.simple_list_item_1,list);
+        listView.setAdapter(arrayAdapter);
+
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                if (position==0) {
+                    //clicked Descanso y sueño
+
+                     startActivity(new Intent(MenuVidaSaludableActivity.this, DescansoActivity.class));
+
+                }else if (position==1) {
+                    //clicked Control del estrés
+
+                    startActivity(new Intent(MenuVidaSaludableActivity.this, ControlEstresActivity.class));
+
+                }else if (position==2) {
+                    //clicked Evitar el tabaquismo
+
+                    startActivity(new Intent(MenuVidaSaludableActivity.this, EvitarTabaquismoActivity.class));
+
+                }else if (position==3) {
+                    //clicked Evitar el sedentarismo
+
+                    startActivity(new Intent(MenuVidaSaludableActivity.this, EvitarSedentarismoActivity.class));
+
+                }else if (position==4) {
+                    //clicked Actividad física sistemática
+
+                    startActivity(new Intent(MenuVidaSaludableActivity.this, ActividadFisicaSistematicaActivity.class));
+
+                }else if (position==5) {
+                    //clicked Autocuidado y responsabilidad individual
+
+                    startActivity(new Intent(MenuVidaSaludableActivity.this, AutocuidadoResponsabilidadActivity.class));
+
+                }else if (position==6) {
+                    //clicked Autocuidado y responsabilidad individual
+
+                    startActivity(new Intent(MenuVidaSaludableActivity.this, MensajeVidaSaludableActivity.class));
+
+
+                }else {
+                }
+            }
+
+        });
+    }
+}
