@@ -9,7 +9,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 
+import app.desoft.cu.saludydeporte.R;
 import app.desoft.cu.saludydeporte.databinding.FragmentPaginaPrincipalBinding;
 
 public class PaginaPrincipalFragment extends Fragment {
@@ -26,6 +28,16 @@ public class PaginaPrincipalFragment extends Fragment {
 
         final TextView textView = binding.textPaginaPrincipal;
         PaginaPrincipalViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+
+        binding.cardActividadSalud.setOnClickListener(v ->
+                Navigation.findNavController(root).navigate(R.id.nav_actividadsalud));
+        binding.cardDeporteSalud.setOnClickListener(v ->
+                Navigation.findNavController(root).navigate(R.id.nav_deportesalud));
+        binding.cardDeporteComunidad.setOnClickListener(v ->
+                Navigation.findNavController(root).navigate(R.id.nav_deportecomunidad));
+        binding.cardObjetivo.setOnClickListener(v ->
+                Navigation.findNavController(root).navigate(R.id.nav_objetivo));
+
         return root;
     }
 
