@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <array name="encuesta_diabetes">
+        <item>En qué puede ayudarle el tratamiento para la diabetes?;A. Bajar los niveles altos de glucosa en la sangre ("azúcar en sangre");B. Mejorar su energía;C. Prevenir problemas a raíz de la diabetes;D. Todas las anteriores
+        </item>
+        <item>Para manejar la diabetes, usted necesita aprender cómo?;A. Examinar y hacerles un seguimiento a sus niveles de azúcar en la sangre;B. Saber qué comer y cuándo;C. Reconocer y tratar los niveles bajos y altos de azúcar en la sangre;*D. Todas las anteriores
+        </item>
+        <item>Usted se debe examinar su azúcar en la sangre?;A. Una o dos veces al día;B. Cuando se despierte, antes de las comidas y al acostarse;C. Algunas veces a la semana;*D. Depende de si su diabetes está controlada
+        </item>
+        <item>Su médico le puede indicar un examen de sangre para verificar el control general de su diabetes?;*A. Verdadero;B. Falso;C. Ninguna de las anteriores;D. No se
+        </item>
+        <item>Qué situación NO exige que usted se examine su azúcar en la sangre con más frecuencia?;A. Comer demasiado, saltarse las comidas, salir a comer, o beber alcohol;B. Tomar un nuevo medicamento o tomar el medicamento en la dosis o el momento equivocados;C. Tener los niveles de azúcar en la sangre más altos o más bajos de lo normal;*D. Tomar una siesta
+        </item>
+        <item>Cuántos días debe esperar antes de llamar al médico cuando su nivel de azúcar en la sangre es superior a su meta?;*A. 3;B. 5;C. 6;D. 8
+        </item>
+        <item>Medirse el nivel de azúcar en la sangre le ayuda a?;A. Cambiar sus comidas, la actividad o los medicamentos para mantener sus niveles de azúcar en la sangre dentro del rango correcto;B. Sentirse mejor porque su azúcar en la sangre está mejor controlado;C. Identificar los niveles altos y bajos de azúcar en la sangre antes de tener problemas graves;*D. Todas las anteriores
+        </item>
+        <item>Cuál debe ser su nivel de colesterol LDL, o colesterol malo, si usted no tiene ningún problema cardíaco?;A. Menos de 200 mg/dL;B. Menos de 100 mg/dL;*C. Menos de 70 mg/dL;D. Menos de 50 mg/dL
+        </item>
+        <item>Cuál es una buena meta de presión arterial para la mayoría de las personas con diabetes?;A. Inferior a 120/80 mm/Hg;*B. Inferior a 130/80 mm/Hg;C. Inferior a 140/80 mm/Hg;C. Inferior a 130/60 mm/Hg
+        </item>
+        <item>Qué de lo siguiente NO ayudará a mantener sus pies sanos?;A. Revisarse y cuidarse los pies TODOS LOS DÍAS;B. Procurar que el médico le examine los pies al menos cada 6 a 12 meses y saber si tiene o no daño en los nervios;C. Verificar que esté usando el tipo apropiado de zapatos;*D. Hacerse un arreglo de los pies (pedicura) mensual
+        </item>
+        <item>Si usted tiene diabetes, cada cuánto debe ver a su médico?;A. Una vez al mes;*B. Cada 3 a 6 meses;C. Una vez al año;D. Cada 1 a 2 meses
+        </item>
+        <item>Son síntomas clásicos de diabetes mellitus tipo II?;A. Hipoglicemia, hambre constante;*B. Poliuria, polidipsia, polifagia;C. Ceguera, perdida del sueño;D. Perdida de peso a pesar del aumento del apetito
+        </item>
+        <item>Señale la correcta con respecto a la Prueba de Tolerancia Oral a la Glucosa?;A. Tiene indicación para el diagnostico de diabetes en el caso de tener un valor de glucemia mayor a 126;*B. Se realiza con la ingesta de 75g de glucosa en 375ml de agua con limon;C. El paciente debe incrementar la actividad física que viene realizando para mejorar la sensibilidad a la insulina;D. Se realiza indicándole al paciente que restrinja hidratos de carbono en los días previos a la prueba
+        </item>
+        <item>La diabetes tipo 2 se caracteriza por?;A. Ocurrir más frecuentemente antes de los 20 años de edad;*B. Ocurrir más frecuentemente en personas con obesidad central y antecedentes familiares;C. Ocurrir más frecuentemente en personas con obesidad periférica y antecedentes familiares;D. Ocurrir en personas que no tienen antecedentes heredofamiliares de diabetes tipo 2
+        </item>
+        <item>Una vez instalada la retinopatía diabética, Cuál de los siguientes enunciados es correcto?;A. La dislipemia diabética no es relevante sobre la vasculatura retinal;B. Una vez que se instaló la retinopatía el adecuado control de la glucemia no es de importancia en la progresión de la misma;C. La HTA leve no afecta a los vasos retinales;*D. El control glucémico, lipídico y la normalización de la tensión arterial retrasa la progresión de la retinopatía
+        </item>
+        <item>Determine, con respecto a la diabetes mellitus tipo II, cual de las siguientes afirmaciones, es incorrecta?;A. La diabetes mellitus de tipo 2 generalmente no presentan síntomas alguno al principio y es posible que no tengan síntomas durante muchos años;*B. La cirugía de pérdida de peso en obesos no es una medida eficaz para tratar la diabetes;C. Se asocia con la obesidad, edad avanzada y la falta de actividad fisíca;D. Constituye la mayor parte de los casos de diabetes que se encuentran en la práctica clínica
+        </item>
+        <item>Las lesiones en el pie del diabético pueden progresar llevando a la amputación y/o muerte del paciente. Hay factores que favorecen dicha progresión, Cuál de las siguientes aseveraciones no es correcta?;A. La neuropatía;B. La vasculopatía periférica;C. El mal control metabólico;*D. La infección no tiene importancia
+        </item>
+        <item>El diagnóstico de Diabetes Mellitus requiere?;A. Un valor de glucemia en ayunas superior a 126 mg/dl;*B. La reconfirmación de un valor de glucemia en ayunas superior a 126 mg/dl;C. Un valor de HbA1c mayor a 8%;D. Un valor superior a 200 mg/dl en cualquier momento del día, aún sin ningún tipo de síntomas
+        </item>
+        <item>Todas son complicaciones a largo plazo de la diabetes mellitus tipo 2, excepto?;A. Problemas oculares;B. Nefropatia;*C. Cetoacidosis;D. Neuropatía
+        </item>
+        <item>Determine la o las medidas a seguir en el manejo del paciente diabético tipo 2?;*A. Intervenciones del estilo de vida, la reducción de factores de riesgo cardiovascular y el mantenimiento de la glucemia en el rango normal;B. Administrar dosis diarias de insulina, mañana y noche;C. Controlar la disnea de grandes esfuerzos;D. Implementación de terapia farmacológica, usando digoxina como tratamiento de primera linea
+        </item>
+        <item>En cuanto a la epidemiología en DM2, no es cierto que?;A. El sexo femenino es ,as propenso a desarrollar diabetes mellitus tipo 2;B. Tiene predilección por personas asiáticas de etnia india, de polinesia y micronesia y latinoamericanas;C. Representa cerca de 90% de todos los casos de diabetes;*D. La Organización Mundial de la Salud reconoció la diabetes como una pandemia global
+        </item>
+    </array>
+
+</resources>

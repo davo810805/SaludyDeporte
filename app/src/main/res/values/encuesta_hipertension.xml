@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <array name="encuesta_hipertension">
+        <item>La presión arterial normal es inferior a?;A. 100 sobre 70;*B. 120 sobre 80;C. 140 sobre 90;D. 180 sobre 60
+        </item>
+        <item>El ejercicio diario reduce la presión arterial?;*A. Verdadero;B. Falso;C. No estoy seguro;D. Ninguna de las anteriores
+        </item>
+        <item>Las personas con hipertensión arterial deben reducir el alcohol a?;A. Nada;*B. 1 a 2 tragos al día;C. 3 a 4 tragos al día;D. 5 a 6 tragos al día
+        </item>
+        <item>Cuando su nivel de estrés aumenta, también lo hace la presión arterial?;*A. Verdadero;B. Falso;C. Ninguna de las anteriores;D. No se
+        </item>
+        <item>Su peso corporal no afecta la presión arterial?;A. Verdadero;*B. Falso;C. Ninguna de las anteriores;D. No se
+        </item>
+        <item>Usted puede bajar la presión arterial renunciando a?;A. Las siestas;B. La goma de mascar;*C. Fumar;D. Todas las anteriores
+        </item>
+        <item>Las personas con hipertensión arterial deben evitar los alimentos ricos en?;*A. Sal;B. Fibra;C. Potasio;D. Todas las anteriores
+        </item>
+        <item>Las personas con hipertensión arterial también deben evitar comer?;A. Yemas de huevo;B. Carnes grasosas;C. Helado;*D. Todas las anteriores
+        </item>
+        <item>Los cambios en la dieta pueden ayudar a disminuir la presión arterial al cabo de unas semanas?;*A. Verdadero;B. Falso;C. Ninguna de las anteriores;D. No se
+        </item>
+        <item>Usted puede agregar fibra a su dieta al comer?;A. Legumbres;B. Granos integrales;C. Frutas y verduras frescas;*D. Todas las anteriores
+        </item>
+        <item>Usted puede hacerle un seguimiento a su presión arterial en casa?;*A. Verdadero;B. Falso;C. No estoy seguro;D. Ninguna de las anteriores
+        </item>
+    </array>
+
+</resources>

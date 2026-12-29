@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="verdeoscuro">#34a064</color>
+    <color name="verdeclaro">#84bc51</color>
+    <color name="verdemasoscuro">#47af60</color>
+    <color name="verdeaqua">#4cc09d</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="hueso">#eeefe9</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="azuloscuro">#086e87</color>
+    <color name="azulmasoscuro">#245865</color>
+    <color name="azulmasclaro">#26aab6</color>
+</resources>

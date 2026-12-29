@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_pagina_principal"
+            android:icon="@drawable/casa"
+            android:title="@string/menu_pagina_principal" />
+        <item
+            android:id="@+id/nav_objetivo"
+            android:icon="@drawable/objetivo"
+            android:title="@string/objetivo" />
+        <item
+            android:id="@+id/nav_actividadsalud"
+            android:icon="@drawable/actividadsalud"
+            android:title="@string/menu_actividad_salud" />
+        <item
+            android:id="@+id/nav_deportesalud"
+            android:icon="@drawable/deporte_salud"
+            android:title="@string/menu_deportesalud" />
+        <item
+            android:id="@+id/nav_deportecomunidad"
+            android:icon="@drawable/deporte_comunidad"
+            android:title="@string/menu_deporteycomunidad" />
+        <item
+            android:id="@+id/nav_Determinantes_salud"
+            android:icon="@drawable/determinantes"
+            android:title="@string/determinantes" />
+        <item
+            android:id="@+id/nav_Desencadenates_Salud"
+            android:icon="@drawable/determinantes"
+            android:title="@string/desencadenantes" />
+        <item
+            android:id="@+id/nav_Condicionantes_Salud"
+            android:icon="@drawable/determinantes"
+            android:title="@string/condicionantes" />
+        <item
+            android:id="@+id/nav_Obesidad"
+            android:icon="@drawable/obesidad_b"
+            android:title="@string/obesidad" />
+        <item
+            android:id="@+id/nav_Hipertension"
+            android:icon="@drawable/hipertension_b"
+            android:title="@string/hipertension" />
+        <item
+            android:id="@+id/nav_Diabetes"
+            android:icon="@drawable/diabetes_b"
+            android:title="@string/diabetes" />
+        <item
+            android:id="@+id/nav_Asma"
+            android:icon="@drawable/asma_b"
+            android:title="@string/asma" />
+        <item
+            android:id="@+id/nav_Nutricion"
+            android:icon="@drawable/nutricion"
+            android:title="@string/nutricion" />
+        <item
+            android:id="@+id/nav_Prevencion"
+            android:icon="@drawable/prevencion"
+            android:title="@string/prevencion" />
+        <item
+            android:id="@+id/nav_Vida_Saludable"
+            android:icon="@drawable/vida_saludable"
+            android:title="@string/vida_saludable" />
+        <item
+            android:id="@+id/nav_Biosaludable"
+            android:icon="@drawable/biosaludable_b"
+            android:title="@string/biosaludable" />
+        <item
+            android:id="@+id/nav_tareavida"
+            android:icon="@drawable/af_tv"
+            android:title="@string/actividad_fisica" />
+        <item
+            android:id="@+id/nav_calculadora"
+            android:icon="@drawable/calc"
+            android:title="@string/calculadora_menu" />
+    </group>
+    <item
+        android:title="@string/conocimiento">
+        <menu>
+            <item
+                android:id="@+id/nav_Encuesta_obesidad"
+                android:icon="@drawable/encuesta_b"
+                android:title="@string/encuesta_obesidad" />
+            <item
+                android:id="@+id/nav_Encuesta_asma"
+                android:icon="@drawable/encuesta_b"
+                android:title="@string/encuesta_asma" />
+            <item
+                android:id="@+id/nav_Encuesta_diabetes"
+                android:icon="@drawable/encuesta_b"
+                android:title="@string/encuestas_diabetes" />
+            <item
+                android:id="@+id/nav_Encuesta_hipertension"
+                android:icon="@drawable/encuesta_b"
+                android:title="@string/encuesta_hipertension" />
+        </menu></item>
+    <item
+        android:title="@string/recursos_educativos">
+        <menu>
+            <item
+                android:id="@+id/nav_bibligrafia"
+                android:icon="@drawable/bibliografia_b"
+                android:title="@string/bibliografia" />
+            <item
+                android:id="@+id/nav_glosario"
+                android:icon="@drawable/glosario"
+                android:title="@string/glosario" />
+        </menu></item>
+    <item
+        android:title="@string/info">
+        <menu>
+            <item
+                android:id="@+id/nav_info"
+                android:icon="@drawable/autor"
+                android:title="@string/autor" />
+            <item
+                android:id="@+id/nav_ayuda"
+                android:icon="@drawable/ayuda"
+                android:title="@string/action_ayuda" />
+            <item
+                android:id="@+id/nav_acercade"
+                android:icon="@drawable/informacion"
+                android:title="@string/acercade" />
+        </menu></item>
+</menu>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+<!--    <item
+        android:id="@+id/action_settings"
+        android:orderInCategory="100"
+        android:title="@string/action_settings"
+        app:showAsAction="never" /> -->
+
+    <item
+        android:title="Main Menu"
+        app:showAsAction="always"
+        android:icon="@drawable/ic_menu">
+
+        <menu>
+
+            <!-- Codigo del menu de la ayuda -->
+            <item
+                android:id="@+id/action_ayuda"
+                android:icon="@drawable/ayuda"
+                android:orderInCategory="100"
+                android:title="@string/action_ayuda"
+                app:showAsAction="never" />
+
+            <!-- Codigo del menu de la acerca de la app -->
+            <item
+                android:id="@+id/action_acerca"
+                android:icon="@drawable/informacion"
+                android:orderInCategory="100"
+                android:title="@string/action_acerca"
+                app:showAsAction="never" />
+
+            <!-- Codigo del menu de la acerca del autor -->
+            <item
+                android:id="@+id/action_info"
+                android:icon="@drawable/autor"
+                android:orderInCategory="100"
+                android:title="@string/action_acercade"
+                app:showAsAction="never" />
+
+            <!-- Codigo del menu salir -->
+            <item
+                android:id="@+id/action_salir"
+                android:icon="@drawable/salir"
+                android:orderInCategory="100"
+                android:title="@string/action_salir"
+                app:showAsAction="never" />
+
+        </menu>
+    </item>
+
+</menu>

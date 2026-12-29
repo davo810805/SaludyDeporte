@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_pagina_principal">
+
+<!-- fragment -->
+<fragment
+    android:id="@+id/nav_pagina_principal"
+    android:name="app.desoft.cu.saludydeporte.ui.pagina_principal.PaginaPrincipalFragment"
+    android:label="@string/menu_pagina_principal"
+    tools:layout="@layout/fragment_pagina_principal" />
+<fragment
+    android:id="@+id/nav_objetivo"
+    android:name="app.desoft.cu.saludydeporte.ui.objetivo.ObjetivoFragment"
+    android:label="@string/objetivo"
+    tools:layout="@layout/fragment_objetivo" />
+<fragment
+    android:id="@+id/nav_deportesalud"
+    android:name="app.desoft.cu.saludydeporte.ui.deporte_salud.DeporteSaludFragment"
+    android:label="@string/menu_deportesalud"
+    tools:layout="@layout/fragment_deporte_salud" />
+<fragment
+    android:id="@+id/nav_deportecomunidad"
+    android:name="app.desoft.cu.saludydeporte.ui.deporte_comunidad.DeporteComunidadFragment"
+    android:label="@string/menu_deporteycomunidad"
+    tools:layout="@layout/fragment_deporte_comunidad" />
+<fragment
+     android:id="@+id/nav_Determinantes_salud"
+     android:name="app.desoft.cu.saludydeporte.ui.determinantes.DeterminantesFragment"
+     android:label="@string/determinantes"
+     tools:layout="@layout/fragment_determinantes" />
+<fragment
+     android:id="@+id/nav_Desencadenates_Salud"
+     android:name="app.desoft.cu.saludydeporte.ui.desencadenantes.DesencadenantesFragment"
+     android:label="@string/desencadenantes"
+     tools:layout="@layout/fragment_desencadenantes" />
+<fragment
+     android:id="@+id/nav_Condicionantes_Salud"
+     android:name="app.desoft.cu.saludydeporte.ui.condicionantes.CondicionantesFragment"
+     android:label="@string/condicionantes"
+     tools:layout="@layout/fragment_condicionantes" />
+ <fragment
+     android:id="@+id/nav_info"
+     android:name="app.desoft.cu.saludydeporte.ui.autor.AutorFragment"
+     android:label="@string/informacion_autor"
+     tools:layout="@layout/fragment_autor" />
+ <fragment
+     android:id="@+id/nav_acercade"
+     android:name="app.desoft.cu.saludydeporte.ui.acercade.AcercaFragment"
+     android:label="@string/acerca_de"
+     tools:layout="@layout/fragment_acerca" />
+ <fragment
+     android:id="@+id/nav_ayuda"
+     android:name="app.desoft.cu.saludydeporte.ui.ayuda.AyudaFragment"
+     android:label="@string/ayuda"
+     tools:layout="@layout/fragment_ayuda" />
+ <fragment
+     android:id="@+id/nav_glosario"
+     android:name="app.desoft.cu.saludydeporte.ui.glosario.GlosarioFragment"
+     android:label="@string/glosario_title"
+     tools:layout="@layout/fragment_glosario" />
+ <fragment
+     android:id="@+id/nav_bibligrafia"
+     android:name="app.desoft.cu.saludydeporte.ui.bibliografia.BibliografiaFragment"
+     android:label="@string/bibliografia_title"
+     tools:layout="@layout/fragment_bibliografia" />
+ <fragment
+     android:id="@+id/nav_tareavida"
+     android:name="app.desoft.cu.saludydeporte.ui.actividad_fisica.ActividadFisicaFragment"
+     android:label="@string/actividad_fisica"
+     tools:layout="@layout/fragment_actividad_fisica" />
+
+ <!-- Encuestas -->
+ <activity
+     android:id="@+id/nav_Encuesta_asma"
+     android:name="app.desoft.cu.saludydeporte.ui.encuestas.EncuestaAsmaActivity"
+     android:label="@string/action_encuesta_asma"
+     tools:layout="@layout/activity_encuesta_asma" />
+ <activity
+     android:id="@+id/nav_Encuesta_obesidad"
+     android:name="app.desoft.cu.saludydeporte.ui.encuestas.EncuestaObesidadActivity"
+     android:label="@string/action_encuesta"
+     tools:layout="@layout/activity_encuesta_obesidad" />
+ <activity
+     android:id="@+id/nav_Encuesta_hipertension"
+     android:name="app.desoft.cu.saludydeporte.ui.encuestas.EncuestaHipertensionActivity"
+     android:label="@string/action_encuesta_hipertension"
+     tools:layout="@layout/activity_encuesta_hipertension" />
+ <activity
+     android:id="@+id/nav_Encuesta_diabetes"
+     android:name="app.desoft.cu.saludydeporte.ui.encuestas.EncuestaDiabetesActivity"
+     android:label="@string/action_encuestas_diabetes"
+     tools:layout="@layout/activity_encuesta_diabetes" />
+
+    <!-- Activitys -->
+ <activity
+    android:id="@+id/nav_actividadsalud"
+    android:name="app.desoft.cu.saludydeporte.ui.actividad_salud.MenuActividadSaludActivity"
+    android:label="@string/menu_actividad_salud"
+    tools:layout="@layout/activity_menu_actividad_salud" />
+ <activity
+     android:id="@+id/nav_Obesidad"
+     android:name="app.desoft.cu.saludydeporte.ui.obesidad.MenuObesidadActivity"
+     android:label="@string/menu_obesidad"
+     tools:layout="@layout/activity_menu_obesidad" />
+ <activity
+     android:id="@+id/nav_Hipertension"
+     android:name="app.desoft.cu.saludydeporte.ui.hipertension.MenuHipertensionActivity"
+     android:label="@string/menu_hipertension"
+     tools:layout="@layout/activity_menu_hipertension" />
+ <activity
+     android:id="@+id/nav_Diabetes"
+     android:name="app.desoft.cu.saludydeporte.ui.diabetes.MenuDiabetesMellitusActivity"
+     android:label="@string/menu_diabetes"
+     tools:layout="@layout/activity_menu_diabetes_mellitus" />
+ <activity
+     android:id="@+id/nav_Asma"
+     android:name="app.desoft.cu.saludydeporte.ui.asma.MenuAsmaBronquialActivity"
+     android:label="@string/menu_asma"
+     tools:layout="@layout/activity_menu_asma_bronquial" />
+ <activity
+     android:id="@+id/nav_Biosaludable"
+     android:name="app.desoft.cu.saludydeporte.ui.biosaludable.MenuBiosaludableActivity"
+     android:label="@string/menu_biosaludables"
+     tools:layout="@layout/activity_menu_biosaludable" />
+ <activity
+     android:id="@+id/nav_calculadora"
+     android:name="app.desoft.cu.saludydeporte.ui.calculadora.CalculadoraActivity"
+     android:label="@string/calculadora"
+     tools:layout="@layout/activity_calculadora" />
+ <activity
+     android:id="@+id/nav_Nutricion"
+     android:name="app.desoft.cu.saludydeporte.ui.nutricion.MenuNutricionActivity"
+     android:label="@string/menu_nutricion"
+     tools:layout="@layout/activity_menu_nutricion" />
+ <activity
+     android:id="@+id/nav_Prevencion"
+     android:name="app.desoft.cu.saludydeporte.ui.prevencion.MenuPrevencionActivity"
+     android:label="@string/menu_prevencion"
+     tools:layout="@layout/activity_menu_prevencion" />
+ <activity
+     android:id="@+id/nav_Vida_Saludable"
+     android:name="app.desoft.cu.saludydeporte.ui.vida_saludable.MenuVidaSaludableActivity"
+     android:label="@string/menu_vida_saludable"
+     tools:layout="@layout/activity_menu_vida_saludable" />
+</navigation>

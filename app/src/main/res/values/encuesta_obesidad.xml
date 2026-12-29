@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <array name="all_questions01">
+        <item>Qué ocasionan los factores psicológicos en la obesidad?;La persona no quiere comer provocando anorexia;*Precipitan el consumo exagerado de alimentos;Enfermedades mortales;Necesita ir al psiquiatra para recuperar su salud
+        </item>
+        <item>Qué factor psicologico tiene como característica que la persona tiene como una alarma interna que es subjestivo e inconsciente tratando de reducirlo con todo tipo de alimento?;Descontrol alimentario;Imagen corporal distorcionada;*Ansiedad;Manifestaciones depresivas
+        </item>
+        <item>Qué factor psicologico tiene como característica que la persona tiene un estado de animo de caído, aumentando su deceo de consumir chocolate alimentos proteinas e hidratos de carbono?;*Manifestaciones depresivas;Descontrol alimentario;Imagen corporal distorcionada;Ansiedad
+        </item>
+        <item>Cuáles son los principales factores psicológicos que intervienen en la obesidad?;Insomnio, irritación;Esquizofrenia, demencia;Imagen corporal distorsionada, Ansiedad;*Descontrol alimenticio, Manifestaciones depresivas
+        </item>
+        <item>Qué factor psicológico tiene como característica presenta hambre y saciedad generando un impacto de emociones que no pueden ser controladas?;*Imagen corporal distorsionada;Descontrol alimentario;Manifestaciones depresivas;Ansiedad
+        </item>
+        <item>Qué factor psicológico tiene como característica que la persona ingiere grandes cantidades de comida con sensación de pérdida de control?;Imagen corporal distorsionada;*Descontrol alimentario;Manifestaciones depesivas;Ansiedad
+        </item>
+        <item>La obesidad se caracteriza por demasiada grasa corporal?;Falso;*Verdadero;Ninguna de las dos;No se
+        </item>
+        <item>El sobrepeso se presenta cuando el peso de una persona es superior al de las otras de la misma edad y estatura?;Falso;*Verdadero;Ninguna de las dos;No se
+        </item>
+        <item>Es sano ser obeso?;*Falso;Verdadero;Ninguna de las dos;No se
+        </item>
+        <item>La obesidad nos trae enfermedades?;Falso;*Verdadero;Ninguna de las dos;No se
+        </item>
+        <item>Una consecuencia de la obesidad son los problemas coronarios?;Falso;*Verdadero;Ninguna de las dos;No se
+        </item>
+        <item>Para evitar la obesidad o sobrepeso hay que hacer ejercicios?;Falso;*Verdadero;Ninguna de las dos;No se
+        </item>
+        <item>Una de las causas de la obesidad puede ser los malos habitos alimenticios?;Falso;*Verdadero;Ninguna de las dos;No se
+        </item>
+    </array>
+
+
+</resources>

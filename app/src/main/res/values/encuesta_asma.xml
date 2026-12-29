@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <array name="encuesta_asma">
+        <item>Cuál de los siguientes no es un objetivo del tratamiento del asma?;*A. Curar el asma;B. Controlar la hinchazón de las vías respiratorias;C. Aprender sobre los desencadenantes del asma para poder evitarlos;D. Ninguna de las anteriores
+        </item>
+        <item>Los principales tipos de medicamentos para el asma son?;A. Medicamentos que trabajan rápidamente (fármacos de alivio rápido) para aliviar los síntomas del asma;B. Medicamentos que hacen efecto con el tiempo (fármacos de control) para prevenir los ataques de asma;*C. Tanto A como B;D. Ninguna de las anteriores
+        </item>
+        <item>Este dispositivo, utilizado con un inhalador, ayuda a introducir mayor cantidad de medicamento en las vías respiratorias?;*A. Espaciador;B. Tapa;C. Boquilla;D. Cartucho
+        </item>
+        <item>A veces los niños más pequeños usan un nebulizador para tomar su medicamento. Qué hace este aparato?;A. Transforma el medicamento para el asma en líquido que los niños pueden beber;*B. Transforma el medicamento para el asma en un vapor que los niños pueden inhalar;C. Las anteriores son correctas;D. Las dos anteriores son incorrectas
+        </item>
+        <item>Usted puede dejar de tomar su medicamento de control cuando comience a sentirse mejor?;A. Verdadero;*B. Falso;C. Las dos anteriores son correctas;D. Las dos anteriores son erroneas
+        </item>
+        <item>Por qué usted debe utilizar un espirómetro para medir la rapidez con la que puede exhalar aire de los pulmones?;A. Este dispositivo le puede indicar si se va a presentar un ataque de asma, a veces antes de que tenga síntomas;B. Es una de las mejores maneras de controlar el asma;C. Puede ayudarle a impedir que su asma empeore;*D. Todas las anteriores
+        </item>
+        <item>Si utiliza medicamentos de alivio rápido dos veces a la semana o más para controlar los síntomas del asma, usted?;A. No debe hacer nada;*B. Debe comentarle a su médico;C. Debe reducirlos a una vez a la semana;D. Debe de controlarlo usted mismo
+        </item>
+        <item>La eliminación del humo de tabaco en el hogar es lo más importante que una familia puede hacer para ayudar a un niño con asma?;Falso;*Verdadero;Ninguna de las anteriores;No se
+        </item>
+        <item>El ejercicio puede producir síntomas de asma en algunas personas, pero usted aún puede participar en las actividades que le gustan. Haga esto con anticipación?;*A. Use sus medicamentos de alivio rápido justo antes de hacer ejercicio;B. Beba un vaso de agua;C. Use una bufanda sobre la boca;D. Ninguna de las anteriores
+        </item>
+        <item>Los planes de acción para el asma deben incluir?;A. Un plan para tomar los medicamentos para el asma cuando su afección esté estable;B. Una lista de los desencadenantes del asma y cómo evitarlos;C. Cómo saber cuándo su asma empeora y cuándo llamar al médico o al personal de enfermería;*D. Todas las anteriores
+        </item>
+        <item>Cuál de estos síntomas del asma es una emergencia?;A. Labios y cara azulados;B. Dificultad extrema para respirar;C. Pulso rápido;D. Todas las anteriores
+        </item>
+        <item>Las personas con asma pueden llevar una vida normal y activa?;Falso;*Verdadero;Ninguna de las anteriores;No se
+        </item>
+    </array>
+
+
+
+</resources>
