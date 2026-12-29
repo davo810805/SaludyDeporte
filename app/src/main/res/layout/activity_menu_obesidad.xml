@@ -7,16 +7,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/hueso"
+    android:fitsSystemWindows="true"
     tools:context=".ui.obesidad.MenuObesidadActivity">
 
     <ImageView
         android:id="@+id/imageView14"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:maxHeight="190dp"
+        android:maxHeight="150dp"
         android:adjustViewBounds="true"
         android:scaleType="fitCenter"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
         android:contentDescription="@string/menu_obesidad"
@@ -31,7 +32,7 @@
         android:layout_marginTop="6dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp"
-        android:paddingBottom="8dp"
+        android:paddingBottom="28dp"
         android:clipToPadding="false"
         android:layout_alignParentStart="true" />
 

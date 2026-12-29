@@ -53,27 +53,16 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <com.google.android.material.card.MaterialCardView
+            <me.biubiubiu.justifytext.library.JustifyTextView
+                android:id="@+id/textAcercade"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@android:color/white"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="2dp"
-                app:strokeColor="@color/verdeaqua"
-                app:strokeWidth="1dp">
-
-                <me.biubiubiu.justifytext.library.JustifyTextView
-                    android:id="@+id/textAcercade"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="18dp"
-                    android:text="@string/acerca_de_texto"
-                    android:textColor="@color/azuloscuro"
-                    android:textSize="16sp"
-                    android:lineSpacingMultiplier="1.12" />
-
-            </com.google.android.material.card.MaterialCardView>
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="@string/acerca_de_texto"
+                android:textColor="@color/azuloscuro"
+                android:textSize="20sp"
+                android:lineSpacingMultiplier="1.12" />
 
         </LinearLayout>
     </ScrollView>

@@ -59,7 +59,7 @@ public class InteractiveMenuAdapter extends BaseAdapter {
             card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.white));
             card.setStrokeWidth(dp(1));
             card.setStrokeColor(ContextCompat.getColor(context, R.color.verdeaqua));
-            card.setMinimumHeight(dp(62));
+            card.setMinimumHeight(dp(72));
 
             TypedValue selectable = new TypedValue();
             if (context.getTheme().resolveAttribute(
@@ -71,13 +71,13 @@ public class InteractiveMenuAdapter extends BaseAdapter {
             LinearLayout row = new LinearLayout(context);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(dp(15), dp(12), dp(12), dp(12));
+            row.setPadding(dp(15), dp(8), dp(12), dp(8));
 
             TextView title = new TextView(context);
             title.setTextColor(ContextCompat.getColor(context, R.color.azuloscuro));
-            title.setTextSize(15);
+            title.setTextSize(20);
             title.setGravity(Gravity.CENTER_VERTICAL);
-            title.setLineSpacing(dp(2), 1.05f);
+            title.setLineSpacing(dp(2), 1.0f);
             title.setIncludeFontPadding(true);
             row.addView(title, new LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));

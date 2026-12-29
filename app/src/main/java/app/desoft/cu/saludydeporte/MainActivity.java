@@ -64,6 +64,11 @@ public class MainActivity extends AppCompatActivity {
                 drawer.closeDrawers();
                 return true;
             }
+            if (item.getItemId() == R.id.nav_acercade) {
+                startActivity(new Intent(MainActivity.this, AcercadeActivity.class));
+                drawer.closeDrawers();
+                return true;
+            }
             if (item.getItemId() == R.id.nav_ayuda) {
                 startActivity(new Intent(MainActivity.this, AyudaActivity.class));
                 drawer.closeDrawers();
