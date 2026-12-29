@@ -6,10 +6,14 @@ import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.Window;
 
-import androidx.appcompat.view.WindowCallbackWrapper;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.NavUtils;
+
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 
 /**
  * Habilita y conecta la navegación hacia la actividad padre en las pantallas
@@ -33,8 +37,12 @@ public class SaludDeporteApplication extends Application {
 
                         Window window = activity.getWindow();
                         Window.Callback callback = window.getCallback();
-                        if (callback != null && !(callback instanceof UpNavigationCallback)) {
-                            window.setCallback(new UpNavigationCallback(callback, activity));
+                        if (callback != null && !(callback instanceof UpNavigationCallbackMarker)) {
+                            Window.Callback wrapped = (Window.Callback) Proxy.newProxyInstance(
+                                    activity.getClassLoader(),
+                                    new Class<?>[]{Window.Callback.class, UpNavigationCallbackMarker.class},
+                                    new UpNavigationHandler(callback, activity));
+                            window.setCallback(wrapped);
                         }
                     }
                 }
@@ -49,27 +57,41 @@ public class SaludDeporteApplication extends Application {
         });
     }
 
+    /** Marca el proxy para evitar envolver dos veces la misma ventana. */
+    private interface UpNavigationCallbackMarker { }
+
     /**
-     * Conecta el botón de navegación de la barra de acciones con el padre
-     * declarado en el Manifest, sin exigir que cada pantalla repita el código.
+     * Intercepta únicamente el botón Home/Up y delega el resto de eventos
+     * exactamente en el callback original de la ventana.
      */
-    private static final class UpNavigationCallback extends WindowCallbackWrapper {
+    private static final class UpNavigationHandler implements InvocationHandler {
+        private final Window.Callback delegate;
         private final Activity activity;
 
-        UpNavigationCallback(Window.Callback wrapped, Activity activity) {
-            super(wrapped);
+        UpNavigationHandler(Window.Callback delegate, Activity activity) {
+            this.delegate = delegate;
             this.activity = activity;
         }
 
         @Override
-        public boolean onMenuItemSelected(int featureId, MenuItem item) {
-            if (item != null && item.getItemId() == android.R.id.home) {
-                if (NavUtils.getParentActivityIntent(activity) != null) {
+        public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+            if ("onMenuItemSelected".equals(method.getName())
+                    && args != null
+                    && args.length == 2
+                    && args[1] instanceof MenuItem) {
+                MenuItem item = (MenuItem) args[1];
+                if (item.getItemId() == android.R.id.home
+                        && NavUtils.getParentActivityIntent(activity) != null) {
                     NavUtils.navigateUpFromSameTask(activity);
                     return true;
                 }
             }
-            return super.onMenuItemSelected(featureId, item);
+
+            try {
+                return method.invoke(delegate, args);
+            } catch (InvocationTargetException exception) {
+                throw exception.getCause();
+            }
         }
     }
 }
