@@ -69,6 +69,10 @@
             android:icon="@drawable/biosaludable_b"
             android:title="@string/biosaludable" />
         <item
+            android:id="@+id/nav_plan_ejercicio"
+            android:icon="@drawable/af_tv"
+            android:title="Plan semanal de ejercicios" />
+        <item
             android:id="@+id/nav_tareavida"
             android:icon="@drawable/af_tv"
             android:title="@string/actividad_fisica" />
