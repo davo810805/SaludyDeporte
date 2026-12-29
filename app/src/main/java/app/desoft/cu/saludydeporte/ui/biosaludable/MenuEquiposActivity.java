@@ -7,13 +7,13 @@ import android.widget.AdapterView;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
 import app.desoft.cu.saludydeporte.ui.common.InteractiveMenuAdapter;
+import app.desoft.cu.saludydeporte.ui.common.BaseMenuActivity;
 import app.desoft.cu.saludydeporte.ui.biosaludable.equipos.EquipoAscensorActivity;
 import app.desoft.cu.saludydeporte.ui.biosaludable.equipos.EquipoBicicletaActivity;
 import app.desoft.cu.saludydeporte.ui.biosaludable.equipos.EquipoCaballoActivity;
@@ -29,7 +29,7 @@ import app.desoft.cu.saludydeporte.ui.biosaludable.equipos.EquipoSkyActivity;
 import app.desoft.cu.saludydeporte.ui.biosaludable.equipos.EquipoSurfActivity;
 import app.desoft.cu.saludydeporte.ui.biosaludable.equipos.EquipoTimonActivity;
 
-public class MenuEquiposActivity extends AppCompatActivity {
+public class MenuEquiposActivity extends BaseMenuActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

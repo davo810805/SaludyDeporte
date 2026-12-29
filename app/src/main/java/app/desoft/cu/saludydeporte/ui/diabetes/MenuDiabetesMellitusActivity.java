@@ -2,7 +2,6 @@ package app.desoft.cu.saludydeporte.ui.diabetes;
 
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -16,6 +15,7 @@ import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
 import app.desoft.cu.saludydeporte.ui.common.InteractiveMenuAdapter;
+import app.desoft.cu.saludydeporte.ui.common.BaseMenuActivity;
 
 import app.desoft.cu.saludydeporte.ui.hipertension.AspectoHipertensionActivity;
 import app.desoft.cu.saludydeporte.ui.hipertension.ClasificacionHipertencionActivity;
@@ -34,7 +34,7 @@ import app.desoft.cu.saludydeporte.ui.hipertension.ModificacionEstiloVidaActivit
 import app.desoft.cu.saludydeporte.ui.hipertension.ObjetivoGeneralProgramaActivity;
 import app.desoft.cu.saludydeporte.ui.hipertension.PautasHipertensionActivity;
 
-public class MenuDiabetesMellitusActivity extends AppCompatActivity {
+public class MenuDiabetesMellitusActivity extends BaseMenuActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

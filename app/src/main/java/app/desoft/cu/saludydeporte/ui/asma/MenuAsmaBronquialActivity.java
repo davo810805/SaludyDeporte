@@ -7,13 +7,13 @@ import android.widget.AdapterView;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
 import app.desoft.cu.saludydeporte.ui.common.InteractiveMenuAdapter;
+import app.desoft.cu.saludydeporte.ui.common.BaseMenuActivity;
 import app.desoft.cu.saludydeporte.ui.diabetes.ActividadFisicaDiabeticoActivity;
 import app.desoft.cu.saludydeporte.ui.diabetes.Beneficios_AF_DiabeticoActivity;
 import app.desoft.cu.saludydeporte.ui.diabetes.CaracteristicasTipo1Activity;
@@ -29,7 +29,7 @@ import app.desoft.cu.saludydeporte.ui.diabetes.MenuDiabetesMellitusActivity;
 import app.desoft.cu.saludydeporte.ui.diabetes.ObjetivosGeneralesDiabeticoActivity;
 import app.desoft.cu.saludydeporte.ui.diabetes.TenerEncuentaDiabeticoActivity;
 
-public class MenuAsmaBronquialActivity extends AppCompatActivity {
+public class MenuAsmaBronquialActivity extends BaseMenuActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

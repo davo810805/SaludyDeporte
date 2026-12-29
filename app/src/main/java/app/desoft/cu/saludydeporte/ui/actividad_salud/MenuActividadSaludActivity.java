@@ -7,15 +7,15 @@ import android.widget.AdapterView;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
 import app.desoft.cu.saludydeporte.ui.common.InteractiveMenuAdapter;
+import app.desoft.cu.saludydeporte.ui.common.BaseMenuActivity;
 
-public class MenuActividadSaludActivity extends AppCompatActivity {
+public class MenuActividadSaludActivity extends BaseMenuActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

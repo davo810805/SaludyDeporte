@@ -7,13 +7,13 @@ import android.widget.AdapterView;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
 import app.desoft.cu.saludydeporte.ui.common.InteractiveMenuAdapter;
+import app.desoft.cu.saludydeporte.ui.common.BaseMenuActivity;
 import app.desoft.cu.saludydeporte.ui.asma.AgentesFactoresAsmaActivity;
 import app.desoft.cu.saludydeporte.ui.asma.ComienzoEnfermedadActivity;
 import app.desoft.cu.saludydeporte.ui.asma.ConceptoAsmaActivity;
@@ -27,7 +27,7 @@ import app.desoft.cu.saludydeporte.ui.asma.ObjetivoGeneralAsmaActivity;
 import app.desoft.cu.saludydeporte.ui.asma.OrientacionesMetodologicasAsmaActivity;
 import app.desoft.cu.saludydeporte.ui.asma.TratamientoAsmaticoActivity;
 
-public class MenuBiosaludableActivity extends AppCompatActivity {
+public class MenuBiosaludableActivity extends BaseMenuActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

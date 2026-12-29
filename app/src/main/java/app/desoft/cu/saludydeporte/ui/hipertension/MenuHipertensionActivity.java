@@ -7,13 +7,13 @@ import android.widget.AdapterView;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
 import app.desoft.cu.saludydeporte.ui.common.InteractiveMenuAdapter;
+import app.desoft.cu.saludydeporte.ui.common.BaseMenuActivity;
 import app.desoft.cu.saludydeporte.ui.obesidad.AspectosCotrolarObesidadActivity;
 import app.desoft.cu.saludydeporte.ui.obesidad.AspectosTratamientoObesidadActivity;
 import app.desoft.cu.saludydeporte.ui.obesidad.Caracteristica01Activity;
@@ -35,7 +35,7 @@ import app.desoft.cu.saludydeporte.ui.obesidad.ObjetivosGeneralesObesidadActivit
 import app.desoft.cu.saludydeporte.ui.obesidad.PilatesObesidadActivity;
 import app.desoft.cu.saludydeporte.ui.obesidad.TiposObesidadActivity;
 
-public class MenuHipertensionActivity extends AppCompatActivity {
+public class MenuHipertensionActivity extends BaseMenuActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
