@@ -183,7 +183,7 @@ public class EncuestaHipertensionActivity extends AppCompatActivity {
         for (int i = 0; i < ids_answers.length; i++) {
             RadioButton rb = (RadioButton) findViewById(ids_answers[i]);
             String ans = parts[i+1];
-            if (ans.charAt(0) == '*') {
+            if (!ans.isEmpty() && ans.charAt(0) == '*') {
                 correct_answer = i;
                 ans = ans.substring(1);
             }
