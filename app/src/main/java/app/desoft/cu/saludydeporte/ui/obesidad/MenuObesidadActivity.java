@@ -61,98 +61,98 @@ public class MenuObesidadActivity extends AppCompatActivity {
                 if (position==0) {
                     //clicked Concepto de obesidad
 
-                   startActivity(new Intent(MenuObesidadActivity.this, ConceptoObesidadActivity.class));
+                   openSection(new Intent(MenuObesidadActivity.this, ConceptoObesidadActivity.class));
 
                 }else if (position==1) {
                     //clicked Clasificación de la obesidad
 
-                    startActivity(new Intent(MenuObesidadActivity.this, ClasificacionObesidadActivity.class));
+                    openSection(new Intent(MenuObesidadActivity.this, ClasificacionObesidadActivity.class));
 
                 }else if (position==2) {
                     //clicked Tipos de Obesidad
 
-                    startActivity(new Intent(MenuObesidadActivity.this, TiposObesidadActivity.class));
+                    openSection(new Intent(MenuObesidadActivity.this, TiposObesidadActivity.class));
 
                 }else if (position==3) {
                     //clicked Aspecto para el tratamiento de la obesidad
 
-                    startActivity(new Intent(MenuObesidadActivity.this, AspectosTratamientoObesidadActivity.class));
+                    openSection(new Intent(MenuObesidadActivity.this, AspectosTratamientoObesidadActivity.class));
 
                 }else if (position==4) {
                     //clicked Etapas del programa
 
-                    startActivity(new Intent(MenuObesidadActivity.this, EtapasProgramaObesidadActivity.class));
+                    openSection(new Intent(MenuObesidadActivity.this, EtapasProgramaObesidadActivity.class));
 
                 }else if (position==5) {
                     //clicked BCaracterísticas de la etapa I
 
-                    startActivity(new Intent(MenuObesidadActivity.this, Caracteristica01Activity.class));
+                    openSection(new Intent(MenuObesidadActivity.this, Caracteristica01Activity.class));
 
 
                 }else if (position==6) {
                     //clicked Características de la etapa II
 
-                    startActivity(new Intent(MenuObesidadActivity.this, Caracteristica02Activity.class));
+                    openSection(new Intent(MenuObesidadActivity.this, Caracteristica02Activity.class));
 
                 }else if (position==7) {
                     //clicked Características de la etapa III
 
-                    startActivity(new Intent(MenuObesidadActivity.this,Caracteristica03Activity.class));
+                    openSection(new Intent(MenuObesidadActivity.this,Caracteristica03Activity.class));
 
                 }else if (position==8) {
                     //clicked Objetivos Generales del Programa para la Obesidad
 
-                    startActivity(new Intent(MenuObesidadActivity.this, ObjetivosGeneralesObesidadActivity.class));
+                    openSection(new Intent(MenuObesidadActivity.this, ObjetivosGeneralesObesidadActivity.class));
 
                 }else if (position==9) {
                     //clicked Contenido del programa de actividad física para la obesidad
 
-                    startActivity(new Intent(MenuObesidadActivity.this, ContenidoProgramaObesidadActivity.class));
+                    openSection(new Intent(MenuObesidadActivity.this, ContenidoProgramaObesidadActivity.class));
 
                 }else if (position==10) {
                     //clicked Indicaciones meteorológicas
 
-                        startActivity(new Intent(MenuObesidadActivity.this, IndicacionesMetodologicasObesidadActivity.class));
+                        openSection(new Intent(MenuObesidadActivity.this, IndicacionesMetodologicasObesidadActivity.class));
 
                 }else if (position==11) {
                     //clicked Aspectos a controlar
 
-                        startActivity(new Intent(MenuObesidadActivity.this, AspectosCotrolarObesidadActivity.class));
+                        openSection(new Intent(MenuObesidadActivity.this, AspectosCotrolarObesidadActivity.class));
 
                 }else if (position==12) {
                     //clicked Grado de sobrepeso para la talla
 
-                        startActivity(new Intent(MenuObesidadActivity.this, GradoSobrepesoObesidadActivity.class));
+                        openSection(new Intent(MenuObesidadActivity.this, GradoSobrepesoObesidadActivity.class));
 
                 }else if (position==13) {
                     //clicked índice de Cintura/Cadera (ICC)
 
-                        startActivity(new Intent(MenuObesidadActivity.this, IndiceCinturaObesidadActivity.class));
+                        openSection(new Intent(MenuObesidadActivity.this, IndiceCinturaObesidadActivity.class));
 
                 }else if (position==14) {
                     //clicked Cuadro clínico
 
-                        startActivity(new Intent(MenuObesidadActivity.this, CuadroClinicoObesidadActivity.class));
+                        openSection(new Intent(MenuObesidadActivity.this, CuadroClinicoObesidadActivity.class));
 
                 }else if (position==15) {
                     //clicked 4 Pilares para su tratamiento
 
-                        startActivity(new Intent(MenuObesidadActivity.this, PilatesObesidadActivity.class));
+                        openSection(new Intent(MenuObesidadActivity.this, PilatesObesidadActivity.class));
 
                 }else if (position==16) {
                     //clicked Ejercicio físico bases fisiológicas
 
-                        startActivity(new Intent(MenuObesidadActivity.this, EF_BasesFisiologicasActivity.class));
+                        openSection(new Intent(MenuObesidadActivity.this, EF_BasesFisiologicasActivity.class));
 
                 }else if (position==17) {
                     //clicked Efectos del ejercicio físico en el obeso
 
-                        startActivity(new Intent(MenuObesidadActivity.this, EfectoEF_OBActivity.class));
+                        openSection(new Intent(MenuObesidadActivity.this, EfectoEF_OBActivity.class));
 
                 }else if (position==18) {
                     //clicked Ejercicios Recomendados
 
-                        startActivity(new Intent(MenuObesidadActivity.this, EjerciciosRecomendadosObActivity.class));
+                        openSection(new Intent(MenuObesidadActivity.this, EjerciciosRecomendadosObActivity.class));
 
 
 
@@ -165,5 +165,10 @@ public class MenuObesidadActivity extends AppCompatActivity {
 
     private int dpMenu(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void openSection(Intent intent) {
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }
