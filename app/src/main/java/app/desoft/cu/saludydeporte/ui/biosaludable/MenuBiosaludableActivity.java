@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
@@ -14,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
+import app.desoft.cu.saludydeporte.ui.common.InteractiveMenuAdapter;
 import app.desoft.cu.saludydeporte.ui.asma.AgentesFactoresAsmaActivity;
 import app.desoft.cu.saludydeporte.ui.asma.ComienzoEnfermedadActivity;
 import app.desoft.cu.saludydeporte.ui.asma.ConceptoAsmaActivity;
@@ -50,9 +50,14 @@ public class MenuBiosaludableActivity extends AppCompatActivity {
         list.add("\nRutinas de ejercicios biosaludables para hipertensos\n");
         list.add("\nRutinas de ejercicios biosaludables para diabeticos\n");
         list.add("\nRutinas de ejercicios biosaludables para asmaticos\n\n");
-
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(getApplicationContext(),android.R.layout.simple_list_item_1,list);
-        listView.setAdapter(arrayAdapter);
+        InteractiveMenuAdapter menuAdapter = new InteractiveMenuAdapter(this, list);
+        listView.setAdapter(menuAdapter);
+        listView.setDivider(null);
+        listView.setDividerHeight(0);
+        listView.setSelector(android.R.color.transparent);
+        listView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        listView.setPadding(0, dpMenu(6), 0, dpMenu(12));
+        listView.setClipToPadding(false);
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -124,5 +129,9 @@ public class MenuBiosaludableActivity extends AppCompatActivity {
             }
 
         });
+    }
+
+    private int dpMenu(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 }
