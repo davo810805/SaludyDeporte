@@ -1,0 +1,827 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="DiscouragedApi">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/icono"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/icono"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SaludyDeporte">
+
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SaludyDeporte.NoActionBar" />
+        <activity
+            android:name=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:exported="false"
+            android:label="@string/actividadsalud"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.BeneficiosActividadFisicaActivity"
+            android:exported="false"
+            android:label="@string/beneficios"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.BeneficiosPreventivosActivity"
+            android:exported="false"
+            android:label="@string/beneficios_preventivo_title"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.BeneficiosActividadFIsicaPrevencionActivity"
+            android:exported="false"
+            android:label="@string/beneficios"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.BeneficiosEnfermedadesEndocrinasActivity"
+            android:exported="false"
+            android:label="@string/beneficios"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.QueEsActFisActivity"
+            android:exported="false"
+            android:label="@string/actividadfisica"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.BeneficiosActividadFisica02Activity"
+            android:exported="false"
+            android:label="@string/bactividadfisica"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.BeneficiosAFAsmaBronquialActivity"
+            android:exported="false"
+            android:label="@string/actividadfisica_asma"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.BeneficiosHiertensionArterialActivity"
+            android:exported="false"
+            android:label="@string/actividadfisica_ha"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.BeneficiosAFObesidadActivity"
+            android:exported="false"
+            android:label="@string/actividadfisica_ob"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.actividad_salud.BeneficiosAFDiabetesActivity"
+            android:exported="false"
+            android:label="@string/actividadfisica_d"
+            android:parentActivityName=".ui.actividad_salud.MenuActividadSaludActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.MenuObesidadActivity"
+            android:exported="false"
+            android:label="@string/menu_obesidad"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.ConceptoObesidadActivity"
+            android:exported="false"
+            android:label="@string/concepto_obesidad"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.ClasificacionObesidadActivity"
+            android:exported="false"
+            android:label="@string/clasificacion_obesidad"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.TiposObesidadActivity"
+            android:exported="false"
+            android:label="@string/tipos_obesidad"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.AspectosTratamientoObesidadActivity"
+            android:exported="false"
+            android:label="@string/aspectos_obesidad"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.EtapasProgramaObesidadActivity"
+            android:exported="false"
+            android:label="@string/etapas_programa_obesidad"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.Caracteristica01Activity"
+            android:exported="false"
+            android:label="@string/caractristicaE1"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.Caracteristica02Activity"
+            android:exported="false"
+            android:label="@string/caractristicaE2"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.Caracteristica03Activity"
+            android:exported="false"
+            android:label="@string/caractristicaE3"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.ObjetivosGeneralesObesidadActivity"
+            android:exported="false"
+            android:label="@string/objetivogenerales_ob"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.ContenidoProgramaObesidadActivity"
+            android:exported="false"
+            android:label="@string/contenido_programa"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.IndicacionesMetodologicasObesidadActivity"
+            android:exported="false"
+            android:label="@string/indicaciones_metodologics_ob"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.GradoSobrepesoObesidadActivity"
+            android:exported="false"
+            android:label="@string/grado_sobrepeso_ob"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.AspectosCotrolarObesidadActivity"
+            android:exported="false"
+            android:label="@string/aspectos_controlar_ob"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.IndiceCinturaObesidadActivity"
+            android:exported="false"
+            android:label="@string/indice_cintura"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.CuadroClinicoObesidadActivity"
+            android:exported="false"
+            android:label="@string/cuadro_clinico_ob"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.PilatesObesidadActivity"
+            android:exported="false"
+            android:label="@string/pilares"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.EF_BasesFisiologicasActivity"
+            android:exported="false"
+            android:label="@string/base_fisiologica_ob"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.EfectoEF_OBActivity"
+            android:exported="false"
+            android:label="@string/efectos_ef_ob"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.obesidad.EjerciciosRecomendadosObActivity"
+            android:exported="false"
+            android:label="@string/ejecicios_recomendados"
+            android:parentActivityName=".ui.obesidad.MenuObesidadActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.encuestas.EncuestaObesidadActivity"
+            android:exported="false"
+            android:label="@string/action_encuesta"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.encuestas.EncuestaAsmaActivity"
+            android:exported="false"
+            android:label="@string/action_encuesta_asma"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.encuestas.EncuestaHipertensionActivity"
+            android:exported="false"
+            android:label="@string/action_encuesta_hipertension"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.encuestas.EncuestaDiabetesActivity"
+            android:exported="false"
+            android:label="@string/action_encuestas_diabetes"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.miselaneas.InfoAutorActivity"
+            android:exported="false"
+            android:label="@string/informacion_autor"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.miselaneas.AcercadeActivity"
+            android:exported="false"
+            android:label="@string/acerca_de"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.miselaneas.AyudaActivity"
+            android:exported="false"
+            android:label="@string/ayuda"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.MenuHipertensionActivity"
+            android:exported="false"
+            android:label="@string/menu_hipertension"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.ConceptoHipertensionActivity"
+            android:exported="false"
+            android:label="@string/concepto_hipertension"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.ClasificacionHipertencionActivity"
+            android:exported="false"
+            android:label="@string/clasificacion_hta"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.AspectoHipertensionActivity"
+            android:exported="false"
+            android:label="@string/aspecto_title"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.PautasHipertensionActivity"
+            android:exported="false"
+            android:label="@string/pautas_hipertension"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.FactoresHipertensionActivity"
+            android:exported="false"
+            android:label="@string/factoreshta"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.ControlHipertensosActivity"
+            android:exported="false"
+            android:label="@string/control"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.EstructuraProgramaActivity"
+            android:exported="false"
+            android:label="@string/estructura_programa"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.EtapaFamiliarizacionHipertensionActivity"
+            android:exported="false"
+            android:label="@string/etapa_familiarizacion"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.EtapaDesarrolloHipertensionActivity"
+            android:exported="false"
+            android:label="@string/etapa_desarrollo"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.EtapaMantenimientoHipertensionActivity"
+            android:exported="false"
+            android:label="@string/etapa_mantenimiento"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.ObjetivoGeneralProgramaActivity"
+            android:exported="false"
+            android:label="@string/objetivo_general_programa"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.ModificacionEstiloVidaActivity"
+            android:exported="false"
+            android:label="@string/estilo_vida_hipertensos"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.EntrenamientoFisicoHipertensionActivity"
+            android:exported="false"
+            android:label="@string/entrenamiento_fisico_sistematico"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.ContenidoProgramaHipertensosActivity"
+            android:exported="false"
+            android:label="@string/contenido_programa"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.hipertension.EjerciciosRecomendadosHipertensionActivity"
+            android:exported="false"
+            android:label="@string/ejecicios_recomendados"
+            android:parentActivityName=".ui.hipertension.MenuHipertensionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:exported="false"
+            android:label="@string/menu_diabetes"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.ConceptoDiabetesMellitusActivity"
+            android:exported="false"
+            android:label="@string/concepto_diabetes"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.DiabetesTipo1Activity"
+            android:exported="false"
+            android:label="@string/diabetes_tipo1"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.CaracteristicasTipo1Activity"
+            android:exported="false"
+            android:label="@string/caracteristicas_diabetes1"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.DiabetesTipo2Activity"
+            android:exported="false"
+            android:label="@string/diabetes_tipo2"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.CaracteristicasTipo2Activity"
+            android:exported="false"
+            android:label="@string/caracteristicas_diabetes2"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.ActividadFisicaDiabeticoActivity"
+            android:exported="false"
+            android:label="@string/actividad_fisica_diabetico"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.Beneficios_AF_DiabeticoActivity"
+            android:exported="false"
+            android:label="@string/beneficios_af_diabetico"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.ObjetivosGeneralesDiabeticoActivity"
+            android:exported="false"
+            android:label="@string/objetivos_generales_diabetico"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.IndicacionesMDiabeticoActivity"
+            android:exported="false"
+            android:label="@string/indicacionesm_diabetico"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.EfectoAgudoDiabeticoActivity"
+            android:exported="false"
+            android:label="@string/efecto_agudo_diabetico"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.EntrenamientoDiabeticoActivity"
+            android:exported="false"
+            android:label="@string/entrenamiento_diabetico"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.TenerEncuentaDiabeticoActivity"
+            android:exported="false"
+            android:label="@string/tener_encuenta_diabetico"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.diabetes.EjerciciosRecomendadosDiabeticoActivity"
+            android:exported="false"
+            android:label="@string/ejercicio_recomendado_diabetico"
+            android:parentActivityName=".ui.diabetes.MenuDiabetesMellitusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.MenuAsmaBronquialActivity"
+            android:exported="false"
+            android:label="@string/menu_asma"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.ConceptoAsmaActivity"
+            android:exported="false"
+            android:label="@string/concepto_asma"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.EvolucionClinicaAsmaActivity"
+            android:exported="false"
+            android:label="@string/evolucion_clinica_asma"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.ComienzoEnfermedadActivity"
+            android:exported="false"
+            android:label="@string/comienzo_enfermedad"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.TratamientoAsmaticoActivity"
+            android:exported="false"
+            android:label="@string/tratamiento_asmatico"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.EtapasProgramaAsmaActivity"
+            android:exported="false"
+            android:label="@string/etapas_programa"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.ObjetivoGeneralAsmaActivity"
+            android:exported="false"
+            android:label="@string/objetivo_general_asma"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.ObjetivoContenidoAsmaActivity"
+            android:exported="false"
+            android:label="@string/objetivo_contenido_asma"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.AgentesFactoresAsmaActivity"
+            android:exported="false"
+            android:label="@string/factores_estimulantes_asma"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.EjercicioRiesgoAsmaActivity"
+            android:exported="false"
+            android:label="@string/ejercicio_riesgo_asma"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.OrientacionesMetodologicasAsmaActivity"
+            android:exported="false"
+            android:label="@string/orientaciones_asma"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.asma.EjerciciosRecomendadoAsmaActivity"
+            android:exported="false"
+            android:label="@string/ejercicios_recomendados_asma"
+            android:parentActivityName=".ui.asma.MenuAsmaBronquialActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.MenuBiosaludableActivity"
+            android:exported="false"
+            android:label="@string/menu_biosaludables"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.ParqueBiosaludableActivity"
+            android:exported="false"
+            android:label="@string/parque_biosaludable"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.SurgimientoBiosaludablesActivity"
+            android:exported="false"
+            android:label="@string/surgimiento_cuba"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.BeneficioaIntegralesBiosaludablesActivity"
+            android:exported="false"
+            android:label="@string/beneficios_integrales_biosaludables"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.VentajasBiosaludableActivity"
+            android:exported="false"
+            android:label="@string/ventajas_biosaludable"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.AparatosBiosaludablesActivity"
+            android:exported="false"
+            android:label="@string/aparatos_biosaludables"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.MenuEquiposActivity"
+            android:exported="false"
+            android:label="@string/menu_equipos"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoAscensorActivity"
+            android:exported="false"
+            android:label="@string/equipo_ascensor"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoTimonActivity"
+            android:exported="false"
+            android:label="@string/equipo_ascensor"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoDiscosActivity"
+            android:exported="false"
+            android:label="@string/equipo_disco"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoCaballoActivity"
+            android:exported="false"
+            android:label="@string/equipo_caballo"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoBicicletaActivity"
+            android:exported="false"
+            android:label="@string/equipo_bicicleta"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoColumpioActivity"
+            android:exported="false"
+            android:label="@string/equipo_columpio"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoSurfActivity"
+            android:exported="false"
+            android:label="@string/equipo_surf"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoSkyActivity"
+            android:exported="false"
+            android:label="@string/equipo_sky"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoCaminadoraActivity"
+            android:exported="false"
+            android:label="@string/equipo_caminadora"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoElipticaActivity"
+            android:exported="false"
+            android:label="@string/equipo_eliptica"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoParalelasActivity"
+            android:exported="false"
+            android:label="@string/equipo_paralelas"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoMasajeActivity"
+            android:exported="false"
+            android:label="@string/equipo_masaje"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoEmpujeActivity"
+            android:exported="false"
+            android:label="@string/equipo_empuje"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.equipos.EquipoRemoActivity"
+            android:exported="false"
+            android:label="@string/equipo_remo"
+            android:parentActivityName=".ui.biosaludable.MenuEquiposActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.QueSeConoceActivity"
+            android:exported="false"
+            android:label="@string/conoce_biosaludable"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.BeneficiosEjercicioActivity"
+            android:exported="false"
+            android:label="@string/beneficios_biosaludables"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.RutinaObesidadActivity"
+            android:exported="false"
+            android:label="@string/rutina_obesidad"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.RutinaHipertensosActivity"
+            android:exported="false"
+            android:label="@string/rutina_hipertensos"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.RutinaDiabeticosActivity"
+            android:exported="false"
+            android:label="@string/rutina_diabetes"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.biosaludable.RutinaAsmaActivity"
+            android:exported="false"
+            android:label="@string/rutina_asma"
+            android:parentActivityName=".ui.biosaludable.MenuBiosaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.calculadora.CalculadoraActivity"
+            android:exported="false"
+            android:label="@string/calculadora"
+            android:parentActivityName=".ui.calculadora.CalculadoraActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.nutricion.MenuNutricionActivity"
+            android:exported="false"
+            android:label="@string/menu_nutricion"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.nutricion.AlimentacionEquilibradaActivity"
+            android:exported="false"
+            android:label="@string/alimentación_equilibrada_title"
+            android:parentActivityName=".ui.nutricion.MenuNutricionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.nutricion.ConsumoDeAlimentosActivity"
+            android:exported="false"
+            android:label="@string/frutas_vegetales_title"
+            android:parentActivityName=".ui.nutricion.MenuNutricionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.nutricion.HidratacionActivity"
+            android:exported="false"
+            android:label="@string/hidratacion_title"
+            android:parentActivityName=".ui.nutricion.MenuNutricionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.nutricion.ReduccionConsumoSalActivity"
+            android:exported="false"
+            android:label="@string/consumo_sal_title"
+            android:parentActivityName=".ui.nutricion.MenuNutricionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.nutricion.ConsumoDeAzucaresActivity"
+            android:exported="false"
+            android:label="@string/consumo_azucares_title"
+            android:parentActivityName=".ui.nutricion.MenuNutricionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.nutricion.AlimentacionPrevencionActivity"
+            android:exported="false"
+            android:label="@string/alimentacion_prevencion_title"
+            android:parentActivityName=".ui.nutricion.MenuNutricionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.prevencion.MenuPrevencionActivity"
+            android:exported="false"
+            android:label="@string/menu_prevencion"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.prevencion.RecomendacionesGeneralesActivity"
+            android:exported="false"
+            android:label="@string/recomendaciones_generales_title"
+            android:parentActivityName=".ui.prevencion.MenuPrevencionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.prevencion.DetenerActividadFisicaActivity"
+            android:exported="false"
+            android:label="@string/detener_af_title"
+            android:parentActivityName=".ui.prevencion.MenuPrevencionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.prevencion.AlarmaObesidadActivity"
+            android:exported="false"
+            android:label="@string/alarma_obesidad_title"
+            android:parentActivityName=".ui.prevencion.MenuPrevencionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.prevencion.AlarmaDiabetesActivity"
+            android:exported="false"
+            android:label="@string/alarma_diabetes_title"
+            android:parentActivityName=".ui.prevencion.MenuPrevencionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.prevencion.AlarmaHipertensosActivity"
+            android:exported="false"
+            android:label="@string/alarma_hipertensos_title"
+            android:parentActivityName=".ui.prevencion.MenuPrevencionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.prevencion.AlarmaAsmaActivity"
+            android:exported="false"
+            android:label="@string/alarma_asma_title"
+            android:parentActivityName=".ui.prevencion.MenuPrevencionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.nutricion.CuadroComparativoActivity"
+            android:exported="false"
+            android:label="@string/cuadro_comparativo_title"
+            android:parentActivityName=".ui.prevencion.MenuPrevencionActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.prevencion.MensajePrevencionActivity"
+            android:exported="false"
+            android:label="@string/Mensaje_prevencion_title"
+            android:parentActivityName=".ui.prevencion.MenuPrevencionActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name=".ui.vida_saludable.MenuVidaSaludableActivity"
+            android:exported="false"
+            android:label="@string/menu_vida_saludable"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.vida_saludable.DescansoActivity"
+            android:exported="false"
+            android:label="@string/descanso_title"
+            android:parentActivityName=".ui.vida_saludable.MenuVidaSaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.vida_saludable.ControlEstresActivity"
+            android:exported="false"
+            android:label="@string/control_esteres_title"
+            android:parentActivityName=".ui.vida_saludable.MenuVidaSaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.vida_saludable.EvitarTabaquismoActivity"
+            android:exported="false"
+            android:label="@string/tabaquismo_title"
+            android:parentActivityName=".ui.vida_saludable.MenuVidaSaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.vida_saludable.EvitarSedentarismoActivity"
+            android:exported="false"
+            android:label="@string/sedentarismo_title"
+            android:parentActivityName=".ui.vida_saludable.MenuVidaSaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.vida_saludable.ActividadFisicaSistematicaActivity"
+            android:exported="false"
+            android:label="@string/actividad_fs_title"
+            android:parentActivityName=".ui.vida_saludable.MenuVidaSaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.vida_saludable.AutocuidadoResponsabilidadActivity"
+            android:exported="false"
+            android:label="@string/autocuidado_responsabilidad_title"
+            android:parentActivityName=".ui.vida_saludable.MenuVidaSaludableActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.vida_saludable.MensajeVidaSaludableActivity"
+            android:exported="false"
+            android:label="@string/Mensaje_vida_saludable_title"
+            android:parentActivityName=".ui.vida_saludable.MenuVidaSaludableActivity"
+            android:screenOrientation="portrait" />
+    </application>
+
+</manifest>
