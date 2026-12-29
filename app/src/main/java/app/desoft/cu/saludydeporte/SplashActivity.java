@@ -4,9 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,8 +16,7 @@ public class SplashActivity extends AppCompatActivity {
         @Override
         public void run() {
             if (!isFinishing() && !isDestroyed()) {
-                Intent intent = new Intent(SplashActivity.this, MainActivity.class);
-                startActivity(intent);
+                startActivity(new Intent(SplashActivity.this, MainActivity.class));
                 finish();
             }
         }
@@ -32,12 +28,8 @@ public class SplashActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_splash);
 
-        ImageView imageView = findViewById(R.id.imageView2);
-        Animation animation = AnimationUtils.loadAnimation(this, R.anim.fade);
-        imageView.startAnimation(animation);
-
-        // La marca aparece rápidamente y la pantalla no retiene al usuario.
-        handler.postDelayed(openMainActivity, 1500);
+        // Tiempo breve para mostrar la identidad visual sin retrasar la navegación.
+        handler.postDelayed(openMainActivity, 900);
     }
 
     @Override
