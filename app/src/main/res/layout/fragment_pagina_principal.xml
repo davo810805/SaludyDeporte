@@ -16,7 +16,7 @@
         android:fillViewport="true"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="4dp"
         android:layout_marginBottom="8dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -28,30 +28,43 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Se conserva el logotipo oficial original. -->
             <ImageView
                 android:id="@+id/imageView4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="4dp"
                 android:layout_marginBottom="8dp"
                 android:adjustViewBounds="true"
                 android:scaleType="fitCenter"
                 android:contentDescription="@string/app_name"
                 app:srcCompat="@drawable/logo_oficial" />
 
-            <me.biubiubiu.justifytext.library.JustifyTextView
-                android:id="@+id/textPaginaPrincipal"
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="8dp"
-                android:text="@string/principal_text"
-                android:textSize="20sp" />
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/verdeaqua"
+                app:strokeWidth="1dp">
+
+                <me.biubiubiu.justifytext.library.JustifyTextView
+                    android:id="@+id/textPaginaPrincipal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:text="@string/principal_text"
+                    android:textColor="@color/azuloscuro"
+                    android:textSize="16sp"
+                    android:lineSpacingMultiplier="1.12" />
+
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </ScrollView>
