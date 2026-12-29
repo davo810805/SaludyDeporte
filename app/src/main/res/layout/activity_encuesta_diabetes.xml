@@ -45,7 +45,7 @@
         />
 
     <RadioGroup
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:id="@+id/answer_group_diabetes"
@@ -55,8 +55,11 @@
 
         <RadioButton
             android:text="RadioButton"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:id="@+id/answer1_diabetes"
             android:layout_weight="1" />
 
@@ -64,6 +67,9 @@
             android:text="RadioButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:id="@+id/answer2_diabetes"
             android:layout_weight="1" />
 
@@ -71,6 +77,9 @@
             android:text="RadioButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:id="@+id/answer3_diabetes"
             android:layout_weight="1" />
 
@@ -78,6 +87,9 @@
             android:text="RadioButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:id="@+id/answer4_diabetes"
             android:layout_weight="1" />
     </RadioGroup>
@@ -87,6 +99,8 @@
         android:textColor="#ffffff"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:minWidth="88dp"
         android:layout_alignParentBottom="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentEnd="true"
@@ -98,6 +112,8 @@
         android:textColor="#ffffff"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:minWidth="88dp"
         android:layout_alignParentBottom="true"
         android:layout_alignParentLeft="true"
         android:layout_alignParentStart="true"
@@ -106,8 +122,11 @@
 
     <ImageView
         android:id="@+id/imageView14"
-        android:layout_width="357dp"
-        android:layout_height="153dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxHeight="153dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
         android:layout_above="@+id/btn_check_diabetes"
         android:layout_alignParentStart="true"
         android:layout_marginStart="3dp"
