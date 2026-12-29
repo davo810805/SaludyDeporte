@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
@@ -14,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
+import app.desoft.cu.saludydeporte.ui.common.InteractiveMenuAdapter;
 
 public class MenuActividadSaludActivity extends AppCompatActivity {
 
@@ -36,10 +36,14 @@ public class MenuActividadSaludActivity extends AppCompatActivity {
             list.add("\nBeneficios de la actividad física en enfermedades infecciosas\n");
             list.add("\nBeneficios preventivos en enfermedades neurológicas\n");
             list.add("\nBeneficios de la actividad física preventivos en Ginecoobstetricia\n");
-
-
-            ArrayAdapter arrayAdapter = new ArrayAdapter(getApplicationContext(),android.R.layout.simple_list_item_1,list);
-            listView.setAdapter(arrayAdapter);
+        InteractiveMenuAdapter menuAdapter = new InteractiveMenuAdapter(this, list);
+            listView.setAdapter(menuAdapter);
+        listView.setDivider(null);
+        listView.setDividerHeight(0);
+        listView.setSelector(android.R.color.transparent);
+        listView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        listView.setPadding(0, dpMenu(6), 0, dpMenu(12));
+        listView.setClipToPadding(false);
 
             listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
                 @Override
@@ -101,5 +105,9 @@ public class MenuActividadSaludActivity extends AppCompatActivity {
                 }
 
         });
+    }
+
+    private int dpMenu(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 }
