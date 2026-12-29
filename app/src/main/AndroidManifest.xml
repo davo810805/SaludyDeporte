@@ -823,6 +823,12 @@
             android:label="@string/Mensaje_vida_saludable_title"
             android:parentActivityName=".ui.vida_saludable.MenuVidaSaludableActivity"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.plan.PlanEjercicioActivity"
+            android:exported="false"
+            android:label="Plan semanal de ejercicios"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>
