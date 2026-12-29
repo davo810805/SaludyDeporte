@@ -51,53 +51,53 @@ public class MenuActividadSaludActivity extends AppCompatActivity {
                     if (position==0) {
                         //clicked Que es la actividad física
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, QueEsActFisActivity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, QueEsActFisActivity.class));
 
                     }else if (position==1) {
                         //clicked Beneficios de la actividad física
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, BeneficiosActividadFisica02Activity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, BeneficiosActividadFisica02Activity.class));
 
                     }else if (position==2) {
                         //clicked Beneficios de la actividad física en asma bronquial
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, BeneficiosAFAsmaBronquialActivity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, BeneficiosAFAsmaBronquialActivity.class));
 
                     }else if (position==3) {
                         //clicked Beneficios de la actividad física en la hipertensión arterial
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, BeneficiosHiertensionArterialActivity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, BeneficiosHiertensionArterialActivity.class));
 
                     }else if (position==4) {
                         //clicked Beneficios de la actividad física en la obesidad
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, BeneficiosAFObesidadActivity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, BeneficiosAFObesidadActivity.class));
 
                     }else if (position==5) {
                         //clicked Beneficios de la actividad física en la diabetes mellitus
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, BeneficiosAFDiabetesActivity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, BeneficiosAFDiabetesActivity.class));
 
 
                     }else if (position==6) {
                         //clicked Beneficios de la actividad física en la prevención de enfermedades endocrinas
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, BeneficiosEnfermedadesEndocrinasActivity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, BeneficiosEnfermedadesEndocrinasActivity.class));
 
                     }else if (position==7) {
                         //clicked Beneficios de la actividad física en enfermedades infecciosas
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, BeneficiosActividadFIsicaPrevencionActivity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, BeneficiosActividadFIsicaPrevencionActivity.class));
 
                     }else if (position==8) {
                         //clicked Beneficios preventivos en enfermedades neurológicas
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, BeneficiosPreventivosActivity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, BeneficiosPreventivosActivity.class));
 
                     }else if (position==9) {
                         //clicked Beneficios de la actividad física preventivos en Ginecoobstetricia
 
-                        startActivity(new Intent(MenuActividadSaludActivity.this, BeneficiosActividadFisicaActivity.class));
+                        openSection(new Intent(MenuActividadSaludActivity.this, BeneficiosActividadFisicaActivity.class));
 
 
                     }else {
@@ -109,5 +109,10 @@ public class MenuActividadSaludActivity extends AppCompatActivity {
 
     private int dpMenu(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void openSection(Intent intent) {
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }
