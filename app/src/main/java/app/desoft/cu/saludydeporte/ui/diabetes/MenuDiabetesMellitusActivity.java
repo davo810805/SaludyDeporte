@@ -1,12 +1,8 @@
 package app.desoft.cu.saludydeporte.ui.diabetes;
 
-import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -15,18 +11,12 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import app.desoft.cu.saludydeporte.R;
 
-import app.desoft.cu.saludydeporte.R;
 import app.desoft.cu.saludydeporte.ui.hipertension.AspectoHipertensionActivity;
 import app.desoft.cu.saludydeporte.ui.hipertension.ClasificacionHipertencionActivity;
 import app.desoft.cu.saludydeporte.ui.hipertension.ConceptoHipertensionActivity;
@@ -69,7 +59,7 @@ public class MenuDiabetesMellitusActivity extends AppCompatActivity {
         list.add("\nQue tener siempre en cuenta un diabético\n");
         list.add("\nEjercicios recomendados para un diabético\n\n");
 
-        ArrayAdapter arrayAdapter = new ArrayAdapter(getApplicationContext(),android.R.layout.simple_list_item_1,list);
+        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(getApplicationContext(),android.R.layout.simple_list_item_1,list);
         listView.setAdapter(arrayAdapter);
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
