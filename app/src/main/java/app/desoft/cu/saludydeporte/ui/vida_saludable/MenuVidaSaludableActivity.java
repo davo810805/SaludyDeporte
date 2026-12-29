@@ -48,37 +48,37 @@ public class MenuVidaSaludableActivity extends AppCompatActivity {
                 if (position==0) {
                     //clicked Descanso y sueño
 
-                     startActivity(new Intent(MenuVidaSaludableActivity.this, DescansoActivity.class));
+                     openSection(new Intent(MenuVidaSaludableActivity.this, DescansoActivity.class));
 
                 }else if (position==1) {
                     //clicked Control del estrés
 
-                    startActivity(new Intent(MenuVidaSaludableActivity.this, ControlEstresActivity.class));
+                    openSection(new Intent(MenuVidaSaludableActivity.this, ControlEstresActivity.class));
 
                 }else if (position==2) {
                     //clicked Evitar el tabaquismo
 
-                    startActivity(new Intent(MenuVidaSaludableActivity.this, EvitarTabaquismoActivity.class));
+                    openSection(new Intent(MenuVidaSaludableActivity.this, EvitarTabaquismoActivity.class));
 
                 }else if (position==3) {
                     //clicked Evitar el sedentarismo
 
-                    startActivity(new Intent(MenuVidaSaludableActivity.this, EvitarSedentarismoActivity.class));
+                    openSection(new Intent(MenuVidaSaludableActivity.this, EvitarSedentarismoActivity.class));
 
                 }else if (position==4) {
                     //clicked Actividad física sistemática
 
-                    startActivity(new Intent(MenuVidaSaludableActivity.this, ActividadFisicaSistematicaActivity.class));
+                    openSection(new Intent(MenuVidaSaludableActivity.this, ActividadFisicaSistematicaActivity.class));
 
                 }else if (position==5) {
                     //clicked Autocuidado y responsabilidad individual
 
-                    startActivity(new Intent(MenuVidaSaludableActivity.this, AutocuidadoResponsabilidadActivity.class));
+                    openSection(new Intent(MenuVidaSaludableActivity.this, AutocuidadoResponsabilidadActivity.class));
 
                 }else if (position==6) {
                     //clicked Autocuidado y responsabilidad individual
 
-                    startActivity(new Intent(MenuVidaSaludableActivity.this, MensajeVidaSaludableActivity.class));
+                    openSection(new Intent(MenuVidaSaludableActivity.this, MensajeVidaSaludableActivity.class));
 
 
                 }else {
@@ -90,5 +90,10 @@ public class MenuVidaSaludableActivity extends AppCompatActivity {
 
     private int dpMenu(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void openSection(Intent intent) {
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }
