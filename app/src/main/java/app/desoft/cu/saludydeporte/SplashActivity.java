@@ -36,7 +36,8 @@ public class SplashActivity extends AppCompatActivity {
         Animation animation = AnimationUtils.loadAnimation(this, R.anim.fade);
         imageView.startAnimation(animation);
 
-        handler.postDelayed(openMainActivity, 3000);
+        // La marca aparece rápidamente y la pantalla no retiene al usuario.
+        handler.postDelayed(openMainActivity, 1500);
     }
 
     @Override
