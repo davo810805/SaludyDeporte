@@ -295,7 +295,7 @@
                 android:layout_marginTop="12dp"
                 android:gravity="center"
                 android:format="Tiempo: %s"
-                android:textColor="@color/azul"
+                android:textColor="@color/azuloscuro"
                 android:textSize="26sp" />
 
             <LinearLayout
