@@ -77,9 +77,16 @@ public class CalculadoraActivity extends AppCompatActivity {
         tvSalirObesidad.setText(r.bajarParaSalirDeObesidadKg > 0
                 ? "Para salir de obesidad (IMC 29,9): bajar " + f(r.bajarParaSalirDeObesidadKg, 1) + " kg"
                 : "Para salir de obesidad (IMC 29,9): ya lo lograste");
-        tvPesoNormal.setText(r.bajarParaPesoNormalKg > 0
-                ? "Para peso normal (IMC 24,9): bajar " + f(r.bajarParaPesoNormalKg, 1) + " kg"
-                : "Para peso normal (IMC 24,9): ya lo lograste");
+        if (r.imc < 18.5) {
+            double aumentarKg = r.pesoSanoMinKg - peso;
+            tvPesoNormal.setText("Para entrar en el rango de peso saludable (IMC 18,5): "
+                    + "aumentar aproximadamente " + f(aumentarKg, 1) + " kg.");
+        } else if (r.bajarParaPesoNormalKg > 0) {
+            tvPesoNormal.setText("Para alcanzar el límite superior del rango saludable "
+                    + "(IMC 24,9): bajar " + f(r.bajarParaPesoNormalKg, 1) + " kg.");
+        } else {
+            tvPesoNormal.setText("Ya estás dentro del rango saludable de IMC.");
+        }
         cardImc.setVisibility(View.VISIBLE);
     }
 

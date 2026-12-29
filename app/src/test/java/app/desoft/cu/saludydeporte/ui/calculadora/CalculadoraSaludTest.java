@@ -23,6 +23,16 @@ public class CalculadoraSaludTest {
     }
 
     @Test
+    public void calcularImcIdentificaBajoPesoYDevuelveRangoSaludable() {
+        CalculadoraSalud.ResultadoImc resultado = CalculadoraSalud.calcularImc(50.0, 170.0);
+
+        assertNotNull(resultado);
+        assertEquals(CalculadoraSalud.CategoriaImc.BAJO_PESO, resultado.categoria);
+        assertTrue(resultado.pesoSanoMinKg > 50.0);
+        assertTrue(resultado.pesoSanoMaxKg > resultado.pesoSanoMinKg);
+    }
+
+    @Test
     public void calcularIccAceptaValoresValidos() {
         CalculadoraSalud.ResultadoIcc resultado = CalculadoraSalud.calcularIcc(
                 80.0, 100.0, CalculadoraSalud.Sexo.HOMBRE);
