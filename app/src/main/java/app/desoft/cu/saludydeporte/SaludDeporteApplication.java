@@ -37,10 +37,13 @@ public class SaludDeporteApplication extends Application {
 
                         Window window = activity.getWindow();
                         Window.Callback callback = window.getCallback();
-                        if (callback != null && !(callback instanceof UpNavigationCallbackMarker)) {
+                        boolean alreadyWrapped = callback != null
+                                && Proxy.isProxyClass(callback.getClass())
+                                && Proxy.getInvocationHandler(callback) instanceof UpNavigationHandler;
+                        if (callback != null && !alreadyWrapped) {
                             Window.Callback wrapped = (Window.Callback) Proxy.newProxyInstance(
                                     activity.getClassLoader(),
-                                    new Class<?>[]{Window.Callback.class, UpNavigationCallbackMarker.class},
+                                    new Class<?>[]{Window.Callback.class},
                                     new UpNavigationHandler(callback, activity));
                             window.setCallback(wrapped);
                         }
@@ -56,9 +59,6 @@ public class SaludDeporteApplication extends Application {
             @Override public void onActivityDestroyed(Activity activity) { }
         });
     }
-
-    /** Marca el proxy para evitar envolver dos veces la misma ventana. */
-    private interface UpNavigationCallbackMarker { }
 
     /**
      * Intercepta únicamente el botón Home/Up y delega el resto de eventos
