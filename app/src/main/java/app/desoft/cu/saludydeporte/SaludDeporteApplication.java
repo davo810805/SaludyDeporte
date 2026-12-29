@@ -26,7 +26,8 @@ public class SaludDeporteApplication extends Application {
                 if (activity instanceof AppCompatActivity) {
                     ActionBar actionBar =
                             ((AppCompatActivity) activity).getSupportActionBar();
-                    if (actionBar != null) {
+                    if (actionBar != null
+                            && NavUtils.getParentActivityIntent(activity) != null) {
                         actionBar.setDisplayHomeAsUpEnabled(true);
                         actionBar.setHomeButtonEnabled(true);
 
@@ -65,10 +66,8 @@ public class SaludDeporteApplication extends Application {
             if (item != null && item.getItemId() == android.R.id.home) {
                 if (NavUtils.getParentActivityIntent(activity) != null) {
                     NavUtils.navigateUpFromSameTask(activity);
-                } else {
-                    activity.finish();
+                    return true;
                 }
-                return true;
             }
             return super.onMenuItemSelected(featureId, item);
         }
