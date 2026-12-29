@@ -129,7 +129,7 @@
                 android:layout_marginRight="8dp"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="10dp"
-                android:text="@string/rutina_hipertensos_texto03"
+                android:text="@string/rutina_diabetes_texto03"
                 android:textSize="20sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
