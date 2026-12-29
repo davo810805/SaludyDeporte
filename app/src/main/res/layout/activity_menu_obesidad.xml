@@ -19,8 +19,6 @@
         android:layout_marginTop="8dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
-        android:adjustViewBounds="true"
-        android:scaleType="fitCenter"
         android:contentDescription="@string/menu_obesidad"
         app:srcCompat="@drawable/menu_obesidad" />
 
@@ -30,11 +28,6 @@
         android:layout_height="match_parent"
         android:layout_below="@id/imageView14"
         android:layout_alignParentBottom="true"
-        android:layout_marginTop="6dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="8dp"
-        android:clipToPadding="false"
         android:layout_marginTop="6dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp"
