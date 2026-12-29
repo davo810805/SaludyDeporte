@@ -69,73 +69,73 @@ public class MenuEquiposActivity extends AppCompatActivity {
                 if (position==0) {
                     //clicked Equipo ascensores
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoAscensorActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoAscensorActivity.class));
 
                 }else if (position==1) {
                     //clicked Equipo rueda de hombro o timón
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoTimonActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoTimonActivity.class));
 
                 }else if (position==2) {
                     //clicked Equipo discos giratorios
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoDiscosActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoDiscosActivity.class));
 
                 }else if (position==3) {
                     //clicked Equipo el caballo
 
-                         startActivity(new Intent(MenuEquiposActivity.this, EquipoCaballoActivity.class));
+                         openSection(new Intent(MenuEquiposActivity.this, EquipoCaballoActivity.class));
 
                 }else if (position==4) {
                     //clicked Equipo bicicleta
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoBicicletaActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoBicicletaActivity.class));
 
                 }else if (position==5) {
                     //clicked Equipo el columpio
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoColumpioActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoColumpioActivity.class));
 
 
                 }else if (position==6) {
                     //clicked Equipo el surf
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoSurfActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoSurfActivity.class));
 
                 }else if (position==7) {
                     //clicked Equipo ski o cintura
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoSkyActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoSkyActivity.class));
 
                 }else if (position==8) {
                     //clicked Equipo andador o caminadora
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoCaminadoraActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoCaminadoraActivity.class));
 
                 }else if (position==9) {
                     //clicked Equipo elíptica
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoElipticaActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoElipticaActivity.class));
 
                 }else if (position==10) {
                     //clicked Equipo pararelas
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoParalelasActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoParalelasActivity.class));
 
                 }else if (position==11) {
                     //clicked Equipo maquina de masajes
 
-                        startActivity(new Intent(MenuEquiposActivity.this, EquipoMasajeActivity.class));
+                        openSection(new Intent(MenuEquiposActivity.this, EquipoMasajeActivity.class));
 
                 }else if (position==12) {
                     //clicked Equipo silla de empuje horizontal
 
-                    startActivity(new Intent(MenuEquiposActivity.this, EquipoEmpujeActivity.class));
+                    openSection(new Intent(MenuEquiposActivity.this, EquipoEmpujeActivity.class));
 
                 }else if (position==13) {
                     //clicked Equipo maquina de masajes
 
-                    startActivity(new Intent(MenuEquiposActivity.this, EquipoRemoActivity.class));
+                    openSection(new Intent(MenuEquiposActivity.this, EquipoRemoActivity.class));
 
 
                 }else {
@@ -147,5 +147,10 @@ public class MenuEquiposActivity extends AppCompatActivity {
 
     private int dpMenu(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void openSection(Intent intent) {
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }
