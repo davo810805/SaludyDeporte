@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="240dp"
         app:srcCompat="@drawable/aparatos_biosaludables"
-        android:contentDescription="@string/menu_hipertension"
+        android:contentDescription="@string/menu_equipos"
         android:layout_marginTop="100dp" />
 
     <ListView
@@ -23,6 +23,6 @@
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_marginStart="2dp"
-        android:layout_marginTop="340dp" />
+        android:layout_below="@id/imageView14" />
 
 </RelativeLayout>
