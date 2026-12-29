@@ -166,13 +166,14 @@ public class EncuestaAsmaActivity extends AppCompatActivity {
                 ans = i;
             }
         }
-        answer_is_correct[current_question] = (ans == correct_answer);
+        answer_is_correct[current_question] = ans != -1 && correct_answer >= 0 && ans == correct_answer;
         answer[current_question] = ans;
     }
 
     private void showQuestion() {
+        correct_answer = -1;
         String q = encuesta_asma[current_question];
-        String[] parts = q.split(";");
+        String[] parts = q.split(";", -1);
 
         group.clearCheck();
 
