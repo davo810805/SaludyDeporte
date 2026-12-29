@@ -76,78 +76,78 @@ public class MenuHipertensionActivity extends AppCompatActivity {
                 if (position==0) {
                     //clicked Concepto de hipertensión arterial
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, ConceptoHipertensionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, ConceptoHipertensionActivity.class));
 
                 }else if (position==1) {
                     //clicked Clasificación de la hipertension
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, ClasificacionHipertencionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, ClasificacionHipertencionActivity.class));
 
                 }else if (position==2) {
                     //clicked Aspecto hipertension
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, AspectoHipertensionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, AspectoHipertensionActivity.class));
 
                 }else if (position==3) {
                     //clicked Pautas del tratamiento de la HTA
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, PautasHipertensionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, PautasHipertensionActivity.class));
 
                 }else if (position==4) {
                     //clicked Factores de riesgo de la HTA
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, FactoresHipertensionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, FactoresHipertensionActivity.class));
 
                 }else if (position==5) {
                     //clicked Control para los hipertensos
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, ControlHipertensosActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, ControlHipertensosActivity.class));
 
 
                 }else if (position==6) {
                     //clicked Estructura del programa
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, EstructuraProgramaActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, EstructuraProgramaActivity.class));
 
                 }else if (position==7) {
                     //clicked Etapa de familiarización
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, EtapaFamiliarizacionHipertensionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, EtapaFamiliarizacionHipertensionActivity.class));
 
                 }else if (position==8) {
                     //clicked Etapa de desarrollo
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, EtapaDesarrolloHipertensionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, EtapaDesarrolloHipertensionActivity.class));
 
                 }else if (position==9) {
                     //clicked Etapa de mantenimiento
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, EtapaMantenimientoHipertensionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, EtapaMantenimientoHipertensionActivity.class));
 
                 }else if (position==10) {
                     //clicked Objetivo General del Programa
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, ObjetivoGeneralProgramaActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, ObjetivoGeneralProgramaActivity.class));
 
                 }else if (position==11) {
                     //clicked Modificación del estilo de vida
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, ModificacionEstiloVidaActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, ModificacionEstiloVidaActivity.class));
 
                 }else if (position==12) {
                     //clicked Importancia del entrenamiento físico sistemático
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, EntrenamientoFisicoHipertensionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, EntrenamientoFisicoHipertensionActivity.class));
 
                 }else if (position==13) {
                     //clicked Contenido del Programa para hipertensos
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, ContenidoProgramaHipertensosActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, ContenidoProgramaHipertensosActivity.class));
 
                 }else if (position==14) {
                     //clicked Ejercicios Recomendados
 
-                    startActivity(new Intent(MenuHipertensionActivity.this, EjerciciosRecomendadosHipertensionActivity.class));
+                    openSection(new Intent(MenuHipertensionActivity.this, EjerciciosRecomendadosHipertensionActivity.class));
 
                 }else {
                 }
@@ -158,5 +158,10 @@ public class MenuHipertensionActivity extends AppCompatActivity {
 
     private int dpMenu(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void openSection(Intent intent) {
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }
