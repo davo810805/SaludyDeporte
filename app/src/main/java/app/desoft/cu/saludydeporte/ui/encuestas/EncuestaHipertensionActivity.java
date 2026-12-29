@@ -181,18 +181,11 @@ public class EncuestaHipertensionActivity extends AppCompatActivity {
         String message;
 
         if (selectedAnswer == -1) {
-            message = "Pregunta sin responder.";
-            if (correct_answer >= 0) {
-                RadioButton correctOption = findViewById(ids_answers[correct_answer]);
-                message += " Respuesta correcta: " + correctOption.getText();
-            }
+            message = "Pregunta sin responder. La respuesta correcta no se mostrará.";
         } else if (answer_is_correct[current_question]) {
-            message = "¡Muy bien! Respuesta correcta.";
-        } else if (correct_answer >= 0) {
-            RadioButton correctOption = findViewById(ids_answers[correct_answer]);
-            message = "Respuesta incorrecta. La correcta es: " + correctOption.getText();
+            message = "¡Muy bien! Tu respuesta es correcta.";
         } else {
-            message = "Respuesta registrada.";
+            message = "Respuesta incorrecta. La aplicación no revelará cuál era la opción correcta.";
         }
 
         Toast.makeText(this, message, Toast.LENGTH_LONG).show();
