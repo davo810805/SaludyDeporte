@@ -67,32 +67,32 @@ public class MenuNutricionActivity extends AppCompatActivity {
                 if (position==0) {
                     //clicked Alimentación equilibrada
 
-                    startActivity(new Intent(MenuNutricionActivity.this, AlimentacionEquilibradaActivity.class));
+                    openSection(new Intent(MenuNutricionActivity.this, AlimentacionEquilibradaActivity.class));
 
                 }else if (position==1) {
                     //clicked Consumo de frutas y vegetales
 
-                    startActivity(new Intent(MenuNutricionActivity.this, ConsumoDeAlimentosActivity.class));
+                    openSection(new Intent(MenuNutricionActivity.this, ConsumoDeAlimentosActivity.class));
 
                 }else if (position==2) {
                     //clicked Hidratación
 
-                    startActivity(new Intent(MenuNutricionActivity.this, HidratacionActivity.class));
+                    openSection(new Intent(MenuNutricionActivity.this, HidratacionActivity.class));
 
                 }else if (position==3) {
                     //clicked Reducción del consumo de sal
 
-                    startActivity(new Intent(MenuNutricionActivity.this, ReduccionConsumoSalActivity.class));
+                    openSection(new Intent(MenuNutricionActivity.this, ReduccionConsumoSalActivity.class));
 
                 }else if (position==4) {
                     //clicked Control del consumo de azúcares
 
-                    startActivity(new Intent(MenuNutricionActivity.this, ConsumoDeAzucaresActivity.class));
+                    openSection(new Intent(MenuNutricionActivity.this, ConsumoDeAzucaresActivity.class));
 
                 }else if (position==5) {
                     //clicked Alimentación y prevención de las ENT
 
-                    startActivity(new Intent(MenuNutricionActivity.this, AlimentacionPrevencionActivity.class));
+                    openSection(new Intent(MenuNutricionActivity.this, AlimentacionPrevencionActivity.class));
 
                 }else {
                 }
@@ -103,5 +103,10 @@ public class MenuNutricionActivity extends AppCompatActivity {
 
     private int dpMenu(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void openSection(Intent intent) {
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }
