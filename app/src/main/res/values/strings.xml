@@ -1041,7 +1041,7 @@ Fortalecer el corazón, a bajar de peso y a controlar la TA. Se debe realizar un
     <!-- La edad de comienzo de la enfermedad -->
     <string name="comienzo_enfermedad">Comienzo de la enfermedad</string>
     <string name="comienzo_enfermedad_title">La edad de comienzo de la enfermedad</string>
-    <string name="comienzo_enfermedad_texto">El comienzo de la enfermedad depende de la edad y a determinadas edades, también en el sexo femenino se reporta entre un 33 y 74 por ciento de asmáticas con crisis aguda pre o transmenstrual o en ambas fases, y muchas deben ingresar pos situaciones graves, a veces coincidiendo con tensión premenstrual. En el 75 al 90% de los pacientes, la enfermedad comienza antes de haber cumplido los 40 años. A edades inferiores a los 5 años se enferman más los niños que las niñas. Entre los 5 y 9 años la incidencia es la misma para ambos sexos, y luego parece enfermar con más frecuencia las mujeres que los hombres hasta después de los 60 años.\n
+    <string name="comienzo_enfermedad_texto" formatted="false">El comienzo de la enfermedad depende de la edad y a determinadas edades, también en el sexo femenino se reporta entre un 33 y 74 por ciento de asmáticas con crisis aguda pre o transmenstrual o en ambas fases, y muchas deben ingresar pos situaciones graves, a veces coincidiendo con tensión premenstrual. En el 75 al 90% de los pacientes, la enfermedad comienza antes de haber cumplido los 40 años. A edades inferiores a los 5 años se enferman más los niños que las niñas. Entre los 5 y 9 años la incidencia es la misma para ambos sexos, y luego parece enfermar con más frecuencia las mujeres que los hombres hasta después de los 60 años.\n
 \n\nEs frecuente que aparezca antes del quinto año, un 40% antes de los 7 años. En Cuba un 10 % ciento de la población es asmática.\n</string>
 
     <!-- Aspecto para el tratamiento de asmáticos -->
@@ -2013,7 +2013,7 @@ A través de acciones implícitas en elevar la percepción del riesgo de la inac
     <!-- Control del consumo de azúcares -->
     <string name="consumo_azucares_title">Consumo de azúcares</string>
     <string name="consumo_azucares_texto_title">Control del consumo de azúcares</string>
-    <string name="consumo_azucares_texto">Los azúcares son una fuente de energía para el organismo, pero su consumo excesivo, especialmente cuando proceden de bebidas azucaradas, dulces y productos ultraprocesados, puede perjudicar la salud.
+    <string name="consumo_azucares_texto" formatted="false">Los azúcares son una fuente de energía para el organismo, pero su consumo excesivo, especialmente cuando proceden de bebidas azucaradas, dulces y productos ultraprocesados, puede perjudicar la salud.
 \n\nEs importante diferenciar los azúcares naturales presentes en alimentos enteros, como las frutas y la leche, de los azúcares libres, que son los añadidos a los alimentos y bebidas, así como los presentes en la miel, los siropes y los jugos de frutas.
 \n\nLa Organización Mundial de la Salud recomienda que los azúcares libres representen menos del 10 % de la energía diaria. Reducirlos a menos del 5 % puede aportar beneficios adicionales.
 \n\nRecomendaciones para controlar su consumo:
