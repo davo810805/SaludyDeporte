@@ -223,30 +223,16 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <com.google.android.material.card.MaterialCardView
+            <me.biubiubiu.justifytext.library.JustifyTextView
+                android:id="@+id/textPaginaPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:layout_marginEnd="4dp"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@android:color/white"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="2dp"
-                app:strokeColor="@color/verdeaqua"
-                app:strokeWidth="1dp">
-
-                <me.biubiubiu.justifytext.library.JustifyTextView
-                    android:id="@+id/textPaginaPrincipal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp"
-                    android:text="@string/principal_text"
-                    android:textColor="@color/azuloscuro"
-                    android:textSize="16sp"
-                    android:lineSpacingMultiplier="1.12" />
-
-            </com.google.android.material.card.MaterialCardView>
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/principal_text"
+                android:textSize="20sp" />
 
         </LinearLayout>
     </ScrollView>
