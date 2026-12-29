@@ -1,7 +1,5 @@
 package app.desoft.cu.saludydeporte.ui.calculadora;
 
-import android.os.Bundle;
-
 import androidx.activity.EdgeToEdge;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -85,9 +83,12 @@ public class CalculadoraActivity extends AppCompatActivity {
         tvImcValor.setText(f(r.imc, 1));
         tvImcCategoria.setText(r.categoria.nombre);
         tvPesoSano.setText("Peso saludable para tu estatura: " + f(r.pesoSanoMinKg, 1) + " – " + f(r.pesoSanoMaxKg, 1) + " kg");
-        tvSalirObesidad.setText(r.bajarParaSalirDeObesidadKg > 0
-                ? "Para salir de obesidad (IMC 29,9): bajar " + f(r.bajarParaSalirDeObesidadKg, 1) + " kg"
-                : "Para salir de obesidad (IMC 29,9): ya lo lograste");
+        if (r.imc >= 30.0) {
+            tvSalirObesidad.setText("Para salir del rango de obesidad (IMC inferior a 30): bajar "
+                    + f(r.bajarParaSalirDeObesidadKg, 1) + " kg.");
+        } else {
+            tvSalirObesidad.setText("No estás en el rango de obesidad según el IMC.");
+        }
         if (r.imc < 18.5) {
             double aumentarKg = r.pesoSanoMinKg - peso;
             tvPesoNormal.setText("Para entrar en el rango de peso saludable (IMC 18,5): "
