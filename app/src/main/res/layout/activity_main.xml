@@ -22,6 +22,10 @@
         android:layout_gravity="start"
         android:fitsSystemWindows="true"
         android:background="@color/hueso"
+        app:itemTextColor="@color/azuloscuro"
+        app:itemRippleColor="@color/verdeaqua"
+        app:itemHorizontalPadding="16dp"
+        app:itemVerticalPadding="8dp"
         app:headerLayout="@layout/nav_header_main"
         app:menu="@menu/activity_main_drawer" />
 </androidx.drawerlayout.widget.DrawerLayout>
