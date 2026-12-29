@@ -16,6 +16,7 @@ import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import app.desoft.cu.saludydeporte.R;
 
@@ -95,6 +96,7 @@ public class EncuestaAsmaActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 checkAnswer();
+                showAnswerFeedback();
                 if (current_question < encuesta_asma.length-1) {
                     current_question++;
                     showQuestion();
@@ -168,6 +170,28 @@ public class EncuestaAsmaActivity extends AppCompatActivity {
         }
         answer_is_correct[current_question] = ans != -1 && correct_answer >= 0 && ans == correct_answer;
         answer[current_question] = ans;
+    }
+
+    private void showAnswerFeedback() {
+        int selectedAnswer = answer[current_question];
+        String message;
+
+        if (selectedAnswer == -1) {
+            message = "Pregunta sin responder.";
+            if (correct_answer >= 0) {
+                RadioButton correctOption = findViewById(ids_answers[correct_answer]);
+                message += " Respuesta correcta: " + correctOption.getText();
+            }
+        } else if (answer_is_correct[current_question]) {
+            message = "¡Muy bien! Respuesta correcta.";
+        } else if (correct_answer >= 0) {
+            RadioButton correctOption = findViewById(ids_answers[correct_answer]);
+            message = "Respuesta incorrecta. La correcta es: " + correctOption.getText();
+        } else {
+            message = "Respuesta registrada.";
+        }
+
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
     }
 
     private void showQuestion() {
