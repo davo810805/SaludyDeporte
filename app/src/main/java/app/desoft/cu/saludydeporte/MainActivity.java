@@ -16,6 +16,7 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 
 import app.desoft.cu.saludydeporte.databinding.ActivityMainBinding;
 import app.desoft.cu.saludydeporte.databinding.FragmentAutorBinding;
@@ -90,7 +91,13 @@ public class MainActivity extends AppCompatActivity {
             return true;
        }
         if (id == R.id.action_salir){
-            finish();
+            new AlertDialog.Builder(this)
+                    .setTitle("Confirmar salida")
+                    .setMessage("¿De verdad quieres salir de la aplicación?")
+                    .setPositiveButton("Sí, salir", (dialog, which) -> finish())
+                    .setNegativeButton("No, continuar", (dialog, which) -> dialog.dismiss())
+                    .setCancelable(true)
+                    .show();
             return true;
         }
         return super.onOptionsItemSelected(item);
