@@ -33,6 +33,7 @@ public class EncuestaObesidadActivity extends AppCompatActivity {
     private String[] all_questions01;
 
     private TextView text_question;
+    private TextView text_progress;
     private RadioGroup group;
     private Button btn_next, btn_prev;
 
@@ -75,6 +76,7 @@ public class EncuestaObesidadActivity extends AppCompatActivity {
         setContentView(R.layout.activity_encuesta_obesidad);
 
         text_question = (TextView) findViewById(R.id.text_question);
+        text_progress = (TextView) findViewById(R.id.progress_question);
         group = (RadioGroup) findViewById(R.id.answer_group);
         btn_next = (Button) findViewById(R.id.btn_check);
         btn_prev = (Button) findViewById(R.id.btn_prev);
@@ -202,6 +204,7 @@ public class EncuestaObesidadActivity extends AppCompatActivity {
         group.clearCheck();
 
         text_question.setText(parts[0]);
+        text_progress.setText("Pregunta " + (current_question + 1) + " de " + all_questions01.length);
         for (int i = 0; i < ids_answers.length; i++) {
             RadioButton rb = (RadioButton) findViewById(ids_answers[i]);
             String ans = parts[i+1];

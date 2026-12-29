@@ -33,6 +33,7 @@ public class EncuestaDiabetesActivity extends AppCompatActivity {
     private String[] encuesta_diabetes;
 
     private TextView text_question;
+    private TextView text_progress;
     private RadioGroup group;
     private Button btn_next, btn_prev;
 
@@ -76,6 +77,7 @@ public class EncuestaDiabetesActivity extends AppCompatActivity {
         setContentView(R.layout.activity_encuesta_diabetes);
 
         text_question = (TextView) findViewById(R.id.text_question_diabetes);
+        text_progress = (TextView) findViewById(R.id.progress_question_diabetes);
         group = (RadioGroup) findViewById(R.id.answer_group_diabetes);
         btn_next = (Button) findViewById(R.id.btn_check_diabetes);
         btn_prev = (Button) findViewById(R.id.btn_prev_diabetes);
@@ -203,6 +205,7 @@ public class EncuestaDiabetesActivity extends AppCompatActivity {
         group.clearCheck();
 
         text_question.setText(parts[0]);
+        text_progress.setText("Pregunta " + (current_question + 1) + " de " + encuesta_diabetes.length);
         for (int i = 0; i < ids_answers.length; i++) {
             RadioButton rb = (RadioButton) findViewById(ids_answers[i]);
             String ans = parts[i+1];

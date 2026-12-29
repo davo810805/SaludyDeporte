@@ -33,6 +33,7 @@ public class EncuestaAsmaActivity extends AppCompatActivity {
     private String[] encuesta_asma;
 
     private TextView text_question;
+    private TextView text_progress;
     private RadioGroup group;
     private Button btn_next, btn_prev;
 
@@ -75,6 +76,7 @@ public class EncuestaAsmaActivity extends AppCompatActivity {
         setContentView(R.layout.activity_encuesta_asma);
 
         text_question = (TextView) findViewById(R.id.text_question_asma);
+        text_progress = (TextView) findViewById(R.id.progress_question_asma);
         group = (RadioGroup) findViewById(R.id.answer_group_asma);
         btn_next = (Button) findViewById(R.id.btn_check_asma);
         btn_prev = (Button) findViewById(R.id.btn_prev_asma);
@@ -202,6 +204,7 @@ public class EncuestaAsmaActivity extends AppCompatActivity {
         group.clearCheck();
 
         text_question.setText(parts[0]);
+        text_progress.setText("Pregunta " + (current_question + 1) + " de " + encuesta_asma.length);
         for (int i = 0; i < ids_answers.length; i++) {
             RadioButton rb = (RadioButton) findViewById(ids_answers[i]);
             String ans = parts[i+1];

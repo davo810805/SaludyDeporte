@@ -33,6 +33,7 @@ public class EncuestaHipertensionActivity extends AppCompatActivity {
     private String[] encuesta_hipertension;
 
     private TextView text_question;
+    private TextView text_progress;
     private RadioGroup group;
     private Button btn_next, btn_prev;
 
@@ -77,6 +78,7 @@ public class EncuestaHipertensionActivity extends AppCompatActivity {
         setContentView(R.layout.activity_encuesta_hipertension);
 
         text_question = (TextView) findViewById(R.id.text_question_hipertension);
+        text_progress = (TextView) findViewById(R.id.progress_question_hipertension);
         group = (RadioGroup) findViewById(R.id.answer_group_hipertension);
         btn_next = (Button) findViewById(R.id.btn_check_hipertension);
         btn_prev = (Button) findViewById(R.id.btn_prev_hipertension);
@@ -204,6 +206,7 @@ public class EncuestaHipertensionActivity extends AppCompatActivity {
         group.clearCheck();
 
         text_question.setText(parts[0]);
+        text_progress.setText("Pregunta " + (current_question + 1) + " de " + encuesta_hipertension.length);
         for (int i = 0; i < ids_answers.length; i++) {
             RadioButton rb = (RadioButton) findViewById(ids_answers[i]);
             String ans = parts[i+1];

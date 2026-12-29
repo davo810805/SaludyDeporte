@@ -22,6 +22,17 @@
         android:id="@+id/label_question_diabetes" />
 
     <TextView
+        android:id="@+id/progress_question_diabetes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/label_question_diabetes"
+        android:layout_marginTop="5dp"
+        android:text="Pregunta 1"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
         android:text="TextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -29,7 +40,7 @@
         android:textSize="18sp"
         android:textColor="?android:attr/textColorPrimary"
         android:layout_marginTop="8dp"
-        android:layout_below="@+id/label_question_diabetes"
+        android:layout_below="@id/progress_question_diabetes"
         android:layout_alignParentLeft="true"
         android:layout_alignParentStart="true"
         android:layout_alignParentRight="true"
