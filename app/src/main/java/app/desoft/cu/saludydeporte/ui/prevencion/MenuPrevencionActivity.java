@@ -50,42 +50,42 @@ public class MenuPrevencionActivity extends AppCompatActivity {
                 if (position==0) {
                     //clicked Recomendaciones generales para practicar actividad física de forma segura
 
-                     startActivity(new Intent(MenuPrevencionActivity.this, RecomendacionesGeneralesActivity.class));
+                     openSection(new Intent(MenuPrevencionActivity.this, RecomendacionesGeneralesActivity.class));
 
                 }else if (position==1) {
                     //clicked Cuándo se debe detener la actividad física
 
-                    startActivity(new Intent(MenuPrevencionActivity.this, DetenerActividadFisicaActivity.class));
+                    openSection(new Intent(MenuPrevencionActivity.this, DetenerActividadFisicaActivity.class));
 
                 }else if (position==2) {
                     //clicked Prevención y señales de alarma en personas con obesidad
 
-                    startActivity(new Intent(MenuPrevencionActivity.this, AlarmaObesidadActivity.class));
+                    openSection(new Intent(MenuPrevencionActivity.this, AlarmaObesidadActivity.class));
 
                 }else if (position==3) {
                     //clicked Prevención y señales de alarma en personas con diabetes mellitus
 
-                    startActivity(new Intent(MenuPrevencionActivity.this, AlarmaDiabetesActivity.class));
+                    openSection(new Intent(MenuPrevencionActivity.this, AlarmaDiabetesActivity.class));
 
                 }else if (position==4) {
                     //clicked Prevención y señales de alarma en personas con hipertensión arterial
 
-                    startActivity(new Intent(MenuPrevencionActivity.this, AlarmaHipertensosActivity.class));
+                    openSection(new Intent(MenuPrevencionActivity.this, AlarmaHipertensosActivity.class));
 
                 }else if (position==5) {
                     //clicked Prevención y señales de alarma en personas con asma
 
-                    startActivity(new Intent(MenuPrevencionActivity.this, AlarmaAsmaActivity.class));
+                    openSection(new Intent(MenuPrevencionActivity.this, AlarmaAsmaActivity.class));
 
                 }else if (position==6) {
                     //clicked Cuadro comparativo de las principales señales de alarma
 
-                    startActivity(new Intent(MenuPrevencionActivity.this, CuadroComparativoActivity.class));
+                    openSection(new Intent(MenuPrevencionActivity.this, CuadroComparativoActivity.class));
 
                 }else if (position==7) {
                     //clicked Mensaje educativo final para los usuarios de la aplicación
 
-                    startActivity(new Intent(MenuPrevencionActivity.this, MensajePrevencionActivity.class));
+                    openSection(new Intent(MenuPrevencionActivity.this, MensajePrevencionActivity.class));
 
                 }else {
                 }
@@ -96,5 +96,10 @@ public class MenuPrevencionActivity extends AppCompatActivity {
 
     private int dpMenu(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void openSection(Intent intent) {
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }
