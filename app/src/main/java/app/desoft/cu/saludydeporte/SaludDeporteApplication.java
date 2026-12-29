@@ -3,12 +3,16 @@ package app.desoft.cu.saludydeporte;
 import android.app.Activity;
 import android.app.Application;
 import android.os.Bundle;
+import android.view.MenuItem;
+import android.view.Window;
 
+import androidx.appcompat.view.WindowCallbackWrapper;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NavUtils;
 
 /**
- * Habilita la navegación hacia la actividad padre en las pantallas
+ * Habilita y conecta la navegación hacia la actividad padre en las pantallas
  * que utilizan la barra de acciones de AppCompat.
  */
 public class SaludDeporteApplication extends Application {
@@ -25,6 +29,12 @@ public class SaludDeporteApplication extends Application {
                     if (actionBar != null) {
                         actionBar.setDisplayHomeAsUpEnabled(true);
                         actionBar.setHomeButtonEnabled(true);
+
+                        Window window = activity.getWindow();
+                        Window.Callback callback = window.getCallback();
+                        if (callback != null && !(callback instanceof UpNavigationCallback)) {
+                            window.setCallback(new UpNavigationCallback(callback, activity));
+                        }
                     }
                 }
             }
@@ -36,5 +46,31 @@ public class SaludDeporteApplication extends Application {
             @Override public void onActivitySaveInstanceState(Activity activity, Bundle outState) { }
             @Override public void onActivityDestroyed(Activity activity) { }
         });
+    }
+
+    /**
+     * Conecta el botón de navegación de la barra de acciones con el padre
+     * declarado en el Manifest, sin exigir que cada pantalla repita el código.
+     */
+    private static final class UpNavigationCallback extends WindowCallbackWrapper {
+        private final Activity activity;
+
+        UpNavigationCallback(Window.Callback wrapped, Activity activity) {
+            super(wrapped);
+            this.activity = activity;
+        }
+
+        @Override
+        public boolean onMenuItemSelected(int featureId, MenuItem item) {
+            if (item != null && item.getItemId() == android.R.id.home) {
+                if (NavUtils.getParentActivityIntent(activity) != null) {
+                    NavUtils.navigateUpFromSameTask(activity);
+                } else {
+                    activity.finish();
+                }
+                return true;
+            }
+            return super.onMenuItemSelected(featureId, item);
+        }
     }
 }
