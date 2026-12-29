@@ -41,7 +41,7 @@ public class PlanEjercicioActivity extends AppCompatActivity {
         Button save = findViewById(R.id.btnGuardarPlan);
 
         Calendar calendar = Calendar.getInstance();
-        weekKey = String.format(Locale.ROOT, "%d_%d", calendar.get(Calendar.YEAR),
+        weekKey = String.format(Locale.ROOT, "%d_%d", calendar.getWeekYear(),
                 calendar.get(Calendar.WEEK_OF_YEAR));
         loadPlan();
         buildDayRows();
@@ -59,7 +59,6 @@ public class PlanEjercicioActivity extends AppCompatActivity {
     private void buildDayRows() {
         android.content.SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
         for (int i = 0; i < DAYS.length; i++) {
-            final int day = i;
             String base = weekKey + "_day_" + i;
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
@@ -102,8 +101,28 @@ public class PlanEjercicioActivity extends AppCompatActivity {
             });
             done.setOnCheckedChangeListener((button, checked) -> {
                 if (plan.isChecked()) {
+                    if (checked) {
+                        int enteredMinutes = 0;
+                        try {
+                            enteredMinutes = Integer.parseInt(minutes.getText().toString());
+                        } catch (NumberFormatException ignored) { }
+                        if (enteredMinutes <= 0) {
+                            done.setChecked(false);
+                            Toast.makeText(this, "Registra los minutos realizados antes de marcar el día como hecho.",
+                                    Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                    }
                     p.edit().putBoolean(base + "_done", checked).apply();
                     updateProgress();
+                }
+            });
+            minutes.setOnFocusChangeListener((view, hasFocus) -> {
+                if (!hasFocus) {
+                    try {
+                        int entered = Integer.parseInt(minutes.getText().toString());
+                        if (entered > 1440) minutes.setText("1440");
+                    } catch (NumberFormatException ignored) { }
                 }
             });
             minutes.addTextChangedListener(new TextWatcher() {
