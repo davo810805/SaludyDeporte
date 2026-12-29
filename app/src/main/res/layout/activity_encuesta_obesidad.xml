@@ -45,7 +45,7 @@
         />
 
     <RadioGroup
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/ruler"
         android:layout_alignParentLeft="true"
@@ -57,8 +57,11 @@
 
         <RadioButton
             android:text="RadioButton"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:id="@+id/answer1"
             android:layout_weight="1" />
 
@@ -66,6 +69,9 @@
             android:text="RadioButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:id="@+id/answer2"
             android:layout_weight="1" />
 
@@ -73,6 +79,9 @@
             android:text="RadioButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:id="@+id/answer3"
             android:layout_weight="1" />
 
@@ -80,6 +89,9 @@
             android:text="RadioButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:id="@+id/answer4"
             android:layout_weight="1" />
     </RadioGroup>
@@ -89,6 +101,8 @@
         android:textColor="#ffffff"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:minWidth="88dp"
         android:layout_alignParentBottom="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentEnd="true"
@@ -100,6 +114,8 @@
         android:textColor="#ffffff"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:minWidth="88dp"
         android:layout_alignParentBottom="true"
         android:layout_alignParentLeft="true"
         android:layout_alignParentStart="true"
@@ -108,8 +124,11 @@
 
     <ImageView
         android:id="@+id/imageView14"
-        android:layout_width="357dp"
-        android:layout_height="153dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxHeight="153dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
         android:layout_above="@+id/btn_check"
         android:layout_alignParentStart="true"
         android:layout_marginStart="3dp"
