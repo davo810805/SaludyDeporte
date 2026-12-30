@@ -2,7 +2,7 @@
 <resources>
 
     <array name="encuesta_diabetes">
-        <item>En qué puede ayudarle el tratamiento para la diabetes?;A. Bajar los niveles altos de glucosa en la sangre ("azúcar en sangre");B. Mejorar su energía;C. Prevenir problemas a raíz de la diabetes;D. Todas las anteriores
+        <item>En qué puede ayudarle el tratamiento para la diabetes?;A. Bajar los niveles altos de glucosa en la sangre ("azúcar en sangre");B. Mejorar su energía;C. Prevenir problemas a raíz de la diabetes;*D. Todas las anteriores
         </item>
         <item>Para manejar la diabetes, usted necesita aprender cómo?;A. Examinar y hacerles un seguimiento a sus niveles de azúcar en la sangre;B. Saber qué comer y cuándo;C. Reconocer y tratar los niveles bajos y altos de azúcar en la sangre;*D. Todas las anteriores
         </item>
