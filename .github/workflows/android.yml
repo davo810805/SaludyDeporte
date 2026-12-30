@@ -28,6 +28,8 @@ jobs:
         run: chmod +x gradlew
       - name: Build with Gradle
         run: ./gradlew build
+      - name: Compile instrumented Android tests
+        run: ./gradlew :app:assembleDebugAndroidTest
       - name: Generate debug APK
         run: ./gradlew :app:assembleDebug
       - name: Upload debug APK
