@@ -101,6 +101,39 @@ public class EntrenadorPersonalTest {
     }
 
     @Test
+    public void priorizaEjerciciosDeFuerzaCuandoEseEsElObjetivo() {
+        PerfilPracticante perfil = new PerfilPracticante(
+                35, 70, 170, CalculadoraSalud.Sexo.HOMBRE, null, null,
+                PerfilPracticante.Experiencia.PRINCIPIANTE,
+                PerfilPracticante.Objetivo.FUERZA,
+                EnumSet.noneOf(PerfilPracticante.CondicionSalud.class),
+                false, false, false, 1, 30,
+                PerfilPracticante.MomentoPreferido.MANANA, false);
+
+        List<String> plan = GeneradorPlan.generar(perfil);
+
+        assertTrue(plan.get(0).contains("Fuerza general"));
+        assertTrue(plan.get(0).contains("1 series de 8"));
+    }
+
+    @Test
+    public void priorizaMovilidadCuandoEseEsElObjetivo() {
+        PerfilPracticante perfil = new PerfilPracticante(
+                35, 70, 170, CalculadoraSalud.Sexo.HOMBRE, null, null,
+                PerfilPracticante.Experiencia.OCASIONAL,
+                PerfilPracticante.Objetivo.MOVILIDAD_FLEXIBILIDAD,
+                EnumSet.noneOf(PerfilPracticante.CondicionSalud.class),
+                false, false, false, 3, 30,
+                PerfilPracticante.MomentoPreferido.TARDE, false);
+
+        List<String> plan = GeneradorPlan.generar(perfil);
+
+        assertTrue(plan.get(0).contains("Movilidad y recuperación activa"));
+        assertTrue(plan.get(1).contains("Movilidad y recuperación activa"));
+        assertTrue(plan.get(2).contains("Movilidad y recuperación activa"));
+    }
+
+    @Test
     public void adaptaElEjercicioDeFuerzaAlEquipamiento() {
         PerfilPracticante sinEquipo = crearPerfil(
                 35, 30, PerfilPracticante.Experiencia.FRECUENTE,
