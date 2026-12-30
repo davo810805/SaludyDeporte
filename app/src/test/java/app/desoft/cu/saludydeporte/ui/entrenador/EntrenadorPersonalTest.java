@@ -91,7 +91,7 @@ public class EntrenadorPersonalTest {
 
         List<String> plan = GeneradorPlan.generar(perfil);
 
-        assertEquals(6, plan.size()); // 3 sesiones + progresión + seguridad + obesidad/material.
+        assertEquals(7, plan.size()); // 3 sesiones + progresión + seguridad + obesidad + material.
         assertTrue(plan.get(0).contains("Lunes · Noche"));
         assertTrue(plan.get(1).contains("Miércoles · Noche"));
         assertTrue(plan.get(2).contains("Viernes · Noche"));
