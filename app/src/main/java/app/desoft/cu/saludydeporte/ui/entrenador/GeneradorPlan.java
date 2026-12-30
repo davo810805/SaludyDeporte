@@ -35,14 +35,19 @@ public final class GeneradorPlan {
                         .append(minutosAerobicos).append(" min.");
             } else if (tipo == 1) {
                 s.append("Fuerza general: sentarse y levantarse de una silla, ")
-                        .append("flexiones contra la pared, elevaciones de talones y ")
-                        .append("remo con banda o botella ligera. 1–2 series de 8–12 ")
-                        .append("repeticiones, sin llegar al agotamiento.");
+                        .append("flexiones contra la pared, elevaciones de talones y ");
+                if (perfil.tieneEquipamiento()) {
+                    s.append("remo con banda elástica o mancuernas ligeras. ");
+                } else {
+                    s.append("remo con una botella ligera. ");
+                }
+                s.append("1–2 series de 8–12 repeticiones, sin llegar al agotamiento.");
             } else {
                 s.append("Movilidad y recuperación activa: movilidad suave de hombros, ")
                         .append("cadera y tobillos, equilibrio con apoyo y paseo cómodo. ")
                         .append(minutosAerobicos).append(" min.");
             }
+            s.append("\nEnfoque de la sesión: ").append(enfoque(perfil.getObjetivo()));
             s.append("\nEstructura: 5 min de calentamiento + actividad principal + ")
                     .append("5 min de vuelta a la calma. Descansa 60–90 s entre ejercicios ");
             s.append("de fuerza y detente si aparece malestar.");
@@ -62,6 +67,21 @@ public final class GeneradorPlan {
 
         sesiones.addAll(recomendacionesSalud(perfil));
         return sesiones;
+    }
+
+    private static String enfoque(PerfilPracticante.Objetivo objetivo) {
+        switch (objetivo) {
+            case RESISTENCIA:
+                return "mantén un ritmo continuo y cómodo; prioriza la regularidad.";
+            case FUERZA:
+                return "prioriza movimientos controlados y técnica; deja recuperación entre sesiones.";
+            case MOVILIDAD_FLEXIBILIDAD:
+                return "realiza movimientos suaves, sin rebotes ni dolor.";
+            case COMPOSICION_CORPORAL:
+                return "combina actividad aeróbica y fuerza progresiva; evita metas rápidas.";
+            default:
+                return "desarrolla el hábito y la condición física general de forma gradual.";
+        }
     }
 
     private static String[] elegirDias(int cantidad) {
