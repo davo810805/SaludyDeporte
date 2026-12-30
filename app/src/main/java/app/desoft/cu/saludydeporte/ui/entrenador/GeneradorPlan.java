@@ -18,10 +18,7 @@ public final class GeneradorPlan {
         boolean principiante = perfil.getExperiencia() == PerfilPracticante.Experiencia.PRINCIPIANTE;
         boolean ocasional = perfil.getExperiencia() == PerfilPracticante.Experiencia.OCASIONAL;
         int minutosAerobicos = Math.max(5, minutos - 10);
-        int minutosFuerza = Math.max(5, minutos - 15);
 
-        String[] nombresDias = {"Lunes", "Martes", "Miércoles", "Jueves",
-                "Viernes", "Sábado", "Domingo"};
         String[] diasElegidos = elegirDias(dias);
         String horario = horario(perfil.getMomentoPreferido());
 
