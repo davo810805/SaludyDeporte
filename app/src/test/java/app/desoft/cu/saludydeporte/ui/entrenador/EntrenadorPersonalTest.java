@@ -113,7 +113,7 @@ public class EntrenadorPersonalTest {
         List<String> plan = GeneradorPlan.generar(perfil);
 
         assertTrue(plan.get(0).contains("Fuerza general"));
-        assertTrue(plan.get(0).contains("1 series de 8"));
+        assertTrue(plan.get(0).contains("1 serie de 8"));
     }
 
     @Test
