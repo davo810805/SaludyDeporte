@@ -125,7 +125,7 @@
         <EditText
             android:id="@+id/etMinutosEntrenador"
             style="@style/EntrenadorInput"
-            android:hint="Minutos disponibles por sesión (5 a 240)"
+            android:hint="Minutos disponibles por sesión (15 a 240)"
             android:inputType="number" />
         <TextView style="@style/EntrenadorLabel" android:text="Horario preferido" />
         <Spinner
