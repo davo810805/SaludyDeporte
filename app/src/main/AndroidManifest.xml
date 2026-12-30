@@ -829,6 +829,12 @@
             android:label="Plan semanal de ejercicios"
             android:parentActivityName=".MainActivity"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.entrenador.EntrenadorPersonalActivity"
+            android:exported="false"
+            android:label="Entrenador personal"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>
