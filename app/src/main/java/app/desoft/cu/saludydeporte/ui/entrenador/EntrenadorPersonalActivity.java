@@ -125,7 +125,7 @@ public class EntrenadorPersonalActivity extends AppCompatActivity {
                 PerfilPracticante.Objetivo.values()[objetivo.getSelectedItemPosition()],
                 condiciones, lesion.isChecked(), sintomas.isChecked(),
                 controlProfesional.isChecked(), dias.getSelectedItemPosition() + 1,
-                minutosValor, PerfilPracticante.MomentoPreferido.values()[horario.getSelectedItemPosition()],
+                minutosValor, momentoSeleccionado(),
                 equipamiento.isChecked());
 
         String error = perfil.validar();
@@ -146,13 +146,34 @@ public class EntrenadorPersonalActivity extends AppCompatActivity {
         texto.append("Experiencia: ").append(nombreExperiencia(perfil.getExperiencia())).append("\n");
         texto.append("Frecuencia: ").append(perfil.getDiasDisponiblesPorSemana())
                 .append(" días por semana · ").append(perfil.getMinutosPorSesion())
-                .append(" min por sesión\n\n");
+                .append(" min por sesión\n");
+        CalculadoraSalud.ResultadoImc imc = perfil.calcularImc();
+        if (imc != null) {
+            texto.append("IMC orientativo: ").append(String.format(Locale.forLanguageTag("es"), "%.1f", imc.imc))
+                    .append(" (").append(imc.categoria.nombre)
+                    .append("). Es un dato complementario, no determina la rutina.\n");
+        }
+        CalculadoraSalud.ResultadoIcc icc = perfil.calcularIcc();
+        if (icc != null) {
+            texto.append("ICC orientativo: ").append(String.format(Locale.forLanguageTag("es"), "%.2f", icc.icc))
+                    .append(" (").append(icc.riesgo.nombre).append(").\n");
+        }
+        texto.append("\n");
         for (String seccion : secciones) texto.append(seccion).append("\n\n");
         texto.append("Nota: propuesta general de carácter educativo. Ajusta la actividad "
                 + "a tu capacidad y sigue las indicaciones de tu profesional de salud.");
         planActual = texto.toString();
         resultado.setText(planActual);
         Toast.makeText(this, "Rutina creada. Revísala antes de realizarla.", Toast.LENGTH_LONG).show();
+    }
+
+    private PerfilPracticante.MomentoPreferido momentoSeleccionado() {
+        switch (horario.getSelectedItemPosition()) {
+            case 1: return PerfilPracticante.MomentoPreferido.MANANA;
+            case 2: return PerfilPracticante.MomentoPreferido.TARDE;
+            case 3: return PerfilPracticante.MomentoPreferido.NOCHE;
+            default: return PerfilPracticante.MomentoPreferido.INDISTINTO;
+        }
     }
 
     private String nombreObjetivo(PerfilPracticante.Objetivo o) {
