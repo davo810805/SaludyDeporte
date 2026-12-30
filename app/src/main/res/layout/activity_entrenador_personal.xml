@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/hueso"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Entrenador personal"
+            android:textColor="@color/azuloscuro"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp"
+            android:text="Completa tu perfil para recibir una propuesta inicial de actividad física, organizada por días y adaptada a tu experiencia y disponibilidad."
+            android:textColor="@color/azulmasoscuro"
+            android:textSize="16sp" />
+
+        <TextView style="@style/EntrenadorSection" android:text="1. Datos personales" />
+        <EditText
+            android:id="@+id/etEdadEntrenador"
+            style="@style/EntrenadorInput"
+            android:hint="Edad (18 a 100 años)"
+            android:inputType="number" />
+        <EditText
+            android:id="@+id/etPesoEntrenador"
+            style="@style/EntrenadorInput"
+            android:hint="Peso en kg"
+            android:inputType="numberDecimal" />
+        <EditText
+            android:id="@+id/etEstaturaEntrenador"
+            style="@style/EntrenadorInput"
+            android:hint="Estatura en cm"
+            android:inputType="numberDecimal" />
+        <RadioGroup
+            android:id="@+id/rgSexoEntrenador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/rbHombreEntrenador"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Hombre"
+                android:textColor="@color/azuloscuro"
+                android:textSize="16sp" />
+            <RadioButton
+                android:id="@+id/rbMujerEntrenador"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:text="Mujer"
+                android:textColor="@color/azuloscuro"
+                android:textSize="16sp" />
+        </RadioGroup>
+
+        <TextView style="@style/EntrenadorSection" android:text="2. Medidas opcionales" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Puedes añadir cintura y cadera para calcular el índice cintura-cadera. Estas medidas son complementarias y no determinan por sí solas el entrenamiento."
+            android:textColor="@color/azulmasoscuro"
+            android:textSize="14sp" />
+        <EditText
+            android:id="@+id/etCinturaEntrenador"
+            style="@style/EntrenadorInput"
+            android:hint="Cintura en cm (opcional)"
+            android:inputType="numberDecimal" />
+        <EditText
+            android:id="@+id/etCaderaEntrenador"
+            style="@style/EntrenadorInput"
+            android:hint="Cadera en cm (opcional)"
+            android:inputType="numberDecimal" />
+
+        <TextView style="@style/EntrenadorSection" android:text="3. Tu experiencia y objetivo" />
+        <TextView style="@style/EntrenadorLabel" android:text="Nivel de experiencia" />
+        <Spinner
+            android:id="@+id/spExperiencia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <TextView style="@style/EntrenadorLabel" android:text="Objetivo principal" />
+        <Spinner
+            android:id="@+id/spObjetivo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView style="@style/EntrenadorSection" android:text="4. Salud y seguridad" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Marca las condiciones que correspondan. La aplicación no realiza diagnósticos."
+            android:textColor="@color/azulmasoscuro"
+            android:textSize="14sp" />
+        <CheckBox android:id="@+id/cbAsma" style="@style/EntrenadorCheck" android:text="Asma" />
+        <CheckBox android:id="@+id/cbHipertension" style="@style/EntrenadorCheck" android:text="Hipertensión arterial" />
+        <CheckBox android:id="@+id/cbDiabetes" style="@style/EntrenadorCheck" android:text="Diabetes" />
+        <CheckBox android:id="@+id/cbObesidad" style="@style/EntrenadorCheck" android:text="Obesidad" />
+        <CheckBox android:id="@+id/cbOtraCondicion" style="@style/EntrenadorCheck" android:text="Otra condición de salud" />
+        <CheckBox
+            android:id="@+id/cbControlProfesional"
+            style="@style/EntrenadorCheck"
+            android:text="Mi condición está controlada y tengo orientación profesional para hacer ejercicio" />
+        <CheckBox android:id="@+id/cbLesion" style="@style/EntrenadorCheck" android:text="Tengo una lesión o limitación física actual" />
+        <CheckBox android:id="@+id/cbSintomas" style="@style/EntrenadorCheck" android:text="Presento dolor en el pecho, mareos o falta de aire inusual al hacer esfuerzo" />
+
+        <TextView style="@style/EntrenadorSection" android:text="5. Disponibilidad" />
+        <TextView style="@style/EntrenadorLabel" android:text="Días disponibles por semana" />
+        <Spinner
+            android:id="@+id/spDias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <EditText
+            android:id="@+id/etMinutosEntrenador"
+            style="@style/EntrenadorInput"
+            android:hint="Minutos disponibles por sesión (5 a 240)"
+            android:inputType="number" />
+        <TextView style="@style/EntrenadorLabel" android:text="Horario preferido" />
+        <Spinner
+            android:id="@+id/spHorario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <CheckBox
+            android:id="@+id/cbEquipamiento"
+            style="@style/EntrenadorCheck"
+            android:text="Tengo acceso a equipamiento deportivo" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="La propuesta comienza de forma gradual. Si tienes síntomas durante el esfuerzo, una lesión o una condición no controlada, consulta con un profesional antes de iniciar un programa."
+            android:textColor="@color/azuloscuro"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnGenerarRutina"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/verdeoscuro"
+            android:text="Crear mi rutina"
+            android:textAllCaps="false"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/tvResultadoEntrenador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@android:color/white"
+            android:padding="14dp"
+            android:textColor="@color/azuloscuro"
+            android:textSize="15sp"
+            android:textIsSelectable="true" />
+
+        <Button
+            android:id="@+id/btnGuardarRutina"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/verdeoscuro"
+            android:text="Guardar mi rutina"
+            android:textAllCaps="false" />
+        <Button
+            android:id="@+id/btnExportarRutina"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/azuloscuro"
+            android:text="Exportar / compartir"
+            android:textAllCaps="false" />
+        <Button
+            android:id="@+id/btnBorrarRutina"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/azuloscuro"
+            android:text="Borrar rutina guardada"
+            android:textAllCaps="false" />
+    </LinearLayout>
+</ScrollView>
