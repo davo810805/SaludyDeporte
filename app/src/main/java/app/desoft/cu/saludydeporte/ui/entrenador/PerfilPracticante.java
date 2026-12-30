@@ -139,9 +139,13 @@ public final class PerfilPracticante implements Serializable {
      * señala una posible situación que requiere valoración individual.
      */
     public boolean requiereValoracionProfesional() {
+        boolean requiereControl = condiciones.contains(CondicionSalud.ASMA)
+                || condiciones.contains(CondicionSalud.HIPERTENSION)
+                || condiciones.contains(CondicionSalud.DIABETES)
+                || condiciones.contains(CondicionSalud.OTRA);
         return presentaSintomasAlEsfuerzo
                 || tieneLesionOLimitacion
-                || (!condiciones.isEmpty() && !condicionControladaPorProfesional);
+                || (requiereControl && !condicionControladaPorProfesional);
     }
 
     public CalculadoraSalud.ResultadoImc calcularImc() {
