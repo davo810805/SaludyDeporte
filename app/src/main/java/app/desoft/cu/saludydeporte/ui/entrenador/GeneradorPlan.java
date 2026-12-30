@@ -49,7 +49,7 @@ public final class GeneradorPlan {
                 } else {
                     s.append("remo con una botella ligera. ");
                 }
-                s.append(series).append(" series de ").append(repeticiones)
+                s.append(series).append(series == 1 ? " serie de " : " series de ").append(repeticiones)
                         .append(" repeticiones, con movimientos controlados y sin llegar al agotamiento.");
             } else {
                 s.append("Actividad aeróbica de bajo impacto: caminar a ritmo cómodo, ")
