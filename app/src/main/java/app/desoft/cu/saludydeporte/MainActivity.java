@@ -64,6 +64,12 @@ public class MainActivity extends AppCompatActivity {
                 drawer.closeDrawers();
                 return true;
             }
+            if (item.getItemId() == R.id.nav_entrenador_personal) {
+                startActivity(new Intent(MainActivity.this,
+                        app.desoft.cu.saludydeporte.ui.entrenador.EntrenadorPersonalActivity.class));
+                drawer.closeDrawers();
+                return true;
+            }
             if (item.getItemId() == R.id.nav_acercade) {
                 startActivity(new Intent(MainActivity.this, AcercadeActivity.class));
                 drawer.closeDrawers();
