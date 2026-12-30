@@ -1,0 +1,126 @@
+package app.desoft.cu.saludydeporte.ui.entrenador;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Genera una propuesta educativa y progresiva de actividad física.
+ * No sustituye una prescripción clínica ni una valoración profesional.
+ */
+public final class GeneradorPlan {
+
+    private GeneradorPlan() { }
+
+    public static List<String> generar(PerfilPracticante perfil) {
+        List<String> sesiones = new ArrayList<>();
+        int dias = perfil.getDiasDisponiblesPorSemana();
+        int minutos = perfil.getMinutosPorSesion();
+        boolean principiante = perfil.getExperiencia() == PerfilPracticante.Experiencia.PRINCIPIANTE;
+        boolean ocasional = perfil.getExperiencia() == PerfilPracticante.Experiencia.OCASIONAL;
+        int minutosAerobicos = Math.max(5, minutos - 10);
+        int minutosFuerza = Math.max(5, minutos - 15);
+
+        String[] nombresDias = {"Lunes", "Martes", "Miércoles", "Jueves",
+                "Viernes", "Sábado", "Domingo"};
+        String[] diasElegidos = elegirDias(dias);
+        String horario = horario(perfil.getMomentoPreferido());
+
+        for (int i = 0; i < dias; i++) {
+            int tipo = i % 3;
+            StringBuilder s = new StringBuilder();
+            s.append(diasElegidos[i]).append(" · ").append(horario).append("\n");
+            if (tipo == 0 || dias == 1) {
+                s.append("Actividad aeróbica de bajo impacto: caminar a ritmo cómodo, ")
+                        .append("bicicleta estática suave o baile tranquilo. ")
+                        .append(minutosAerobicos).append(" min.");
+            } else if (tipo == 1) {
+                s.append("Fuerza general: sentarse y levantarse de una silla, ")
+                        .append("flexiones contra la pared, elevaciones de talones y ")
+                        .append("remo con banda o botella ligera. 1–2 series de 8–12 ")
+                        .append("repeticiones, sin llegar al agotamiento.");
+            } else {
+                s.append("Movilidad y recuperación activa: movilidad suave de hombros, ")
+                        .append("cadera y tobillos, equilibrio con apoyo y paseo cómodo. ")
+                        .append(minutosAerobicos).append(" min.");
+            }
+            s.append("\nEstructura: 5 min de calentamiento + actividad principal + ")
+                    .append("5 min de vuelta a la calma. Descansa 60–90 s entre ejercicios ");
+            s.append("de fuerza y detente si aparece malestar.");
+            sesiones.add(s.toString());
+        }
+
+        int objetivoInicial = principiante ? 60 : (ocasional ? 90 : 120);
+        int estimado = Math.min(dias * minutos, objetivoInicial);
+        sesiones.add("OBJETIVO Y PROGRESIÓN\n"
+                + "Esta primera propuesta es de adaptación: alrededor de " + estimado
+                + " minutos semanales como máximo orientativo, según tolerancia. "
+                + "Aumenta el tiempo poco a poco si terminas las sesiones sin molestias. "
+                + "Como referencia general para adultos, las recomendaciones de salud "
+                + "pública plantean progresar hacia 150–300 minutos semanales de actividad "
+                + "moderada y ejercicios de fuerza al menos 2 días; no es necesario "
+                + "alcanzarlo de inmediato.");
+
+        sesiones.addAll(recomendacionesSalud(perfil));
+        return sesiones;
+    }
+
+    private static String[] elegirDias(int cantidad) {
+        String[] todos = {"Lunes", "Martes", "Miércoles", "Jueves",
+                "Viernes", "Sábado", "Domingo"};
+        if (cantidad == 7) return todos;
+        String[] resultado = new String[cantidad];
+        for (int i = 0; i < cantidad; i++) {
+            int indice = (int) Math.round(i * 6.0 / Math.max(1, cantidad - 1));
+            resultado[i] = todos[indice];
+        }
+        return resultado;
+    }
+
+    private static String horario(PerfilPracticante.MomentoPreferido momento) {
+        switch (momento) {
+            case MANANA: return "Mañana";
+            case TARDE: return "Tarde";
+            case NOCHE: return "Noche";
+            default: return "Horario flexible";
+        }
+    }
+
+    private static List<String> recomendacionesSalud(PerfilPracticante perfil) {
+        List<String> notas = new ArrayList<>();
+        notas.add("PAUTAS DE SEGURIDAD\n"
+                + "Mantén un ritmo que te permita hablar mientras te ejercitas. "
+                + "Hidrátate, usa ropa y calzado adecuados, respeta los descansos y "
+                + "evita aumentar duración e intensidad al mismo tiempo. "
+                + "Si aparece dolor en el pecho, mareo intenso, desmayo o falta de aire "
+                + "inusual, detén la actividad y solicita atención médica.");
+        if (perfil.getCondiciones().contains(PerfilPracticante.CondicionSalud.ASMA)) {
+            notas.add("ASMA: realiza un calentamiento gradual, identifica los desencadenantes "
+                    + "y sigue el plan de acción y las indicaciones sobre medicación que te "
+                    + "haya dado tu profesional de salud.");
+        }
+        if (perfil.getCondiciones().contains(PerfilPracticante.CondicionSalud.HIPERTENSION)) {
+            notas.add("HIPERTENSIÓN: prioriza intensidad moderada, respira de forma continua "
+                    + "y evita contener la respiración o hacer esfuerzos máximos. Sigue el "
+                    + "control y las indicaciones de tu equipo sanitario.");
+        }
+        if (perfil.getCondiciones().contains(PerfilPracticante.CondicionSalud.DIABETES)) {
+            notas.add("DIABETES: sigue las pautas personales recibidas para controlar la "
+                    + "glucosa alrededor del ejercicio, reconoce los síntomas de hipoglucemia "
+                    + "y revisa tus pies después de la actividad.");
+        }
+        if (perfil.getCondiciones().contains(PerfilPracticante.CondicionSalud.OBESIDAD)) {
+            notas.add("OBESIDAD: prioriza actividades de bajo impacto, aumenta la carga "
+                    + "gradualmente y utiliza pausas cuando las necesites. El IMC no se usa "
+                    + "por sí solo para decidir la rutina.");
+        }
+        if (perfil.getCondiciones().contains(PerfilPracticante.CondicionSalud.OTRA)) {
+            notas.add("OTRA CONDICIÓN: confirma con un profesional qué actividades, "
+                    + "intensidades y precauciones son adecuadas para tu situación.");
+        }
+        if (!perfil.tieneEquipamiento()) {
+            notas.add("MATERIAL: la propuesta puede realizarse sin máquinas; usa una silla "
+                    + "estable y una pared como apoyo. No utilices objetos inestables.");
+        }
+        return notas;
+    }
+}
