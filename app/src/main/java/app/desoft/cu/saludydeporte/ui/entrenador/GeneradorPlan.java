@@ -50,7 +50,8 @@ public final class GeneradorPlan {
             s.append("\nEnfoque de la sesión: ").append(enfoque(perfil.getObjetivo()));
             s.append("\nEstructura: 5 min de calentamiento + actividad principal + ")
                     .append("5 min de vuelta a la calma. Descansa 60–90 s entre ejercicios ");
-            s.append("de fuerza y detente si aparece malestar.");
+            s.append("de fuerza; si necesitas recuperar el aliento, añade pausas breves de 1–2 min. ");
+            s.append("Detente si aparece malestar.");
             sesiones.add(s.toString());
         }
 
@@ -85,15 +86,17 @@ public final class GeneradorPlan {
     }
 
     private static String[] elegirDias(int cantidad) {
-        String[] todos = {"Lunes", "Martes", "Miércoles", "Jueves",
-                "Viernes", "Sábado", "Domingo"};
-        if (cantidad == 7) return todos;
-        String[] resultado = new String[cantidad];
-        for (int i = 0; i < cantidad; i++) {
-            int indice = (int) Math.round(i * 6.0 / Math.max(1, cantidad - 1));
-            resultado[i] = todos[indice];
-        }
-        return resultado;
+        String[][] distribuciones = {
+                {},
+                {"Miércoles"},
+                {"Lunes", "Jueves"},
+                {"Lunes", "Miércoles", "Viernes"},
+                {"Lunes", "Martes", "Jueves", "Sábado"},
+                {"Lunes", "Martes", "Miércoles", "Viernes", "Sábado"},
+                {"Lunes", "Martes", "Miércoles", "Viernes", "Sábado", "Domingo"},
+                {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"}
+        };
+        return distribuciones[cantidad].clone();
     }
 
     private static String horario(PerfilPracticante.MomentoPreferido momento) {
