@@ -122,8 +122,8 @@ public final class PerfilPracticante implements Serializable {
         if (diasDisponiblesPorSemana < 1 || diasDisponiblesPorSemana > 7) {
             return "Selecciona entre 1 y 7 días disponibles por semana.";
         }
-        if (minutosPorSesion < 5 || minutosPorSesion > 240) {
-            return "El tiempo por sesión debe estar entre 5 y 240 minutos.";
+        if (minutosPorSesion < 15 || minutosPorSesion > 240) {
+            return "El tiempo por sesión debe estar entre 15 y 240 minutos para incluir calentamiento y vuelta a la calma.";
         }
         if ((cinturaCm == null) != (caderaCm == null)) {
             return "Para calcular el ICC debes introducir tanto la cintura como la cadera.";
