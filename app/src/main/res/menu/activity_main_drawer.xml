@@ -73,6 +73,10 @@
             android:icon="@drawable/af_tv"
             android:title="Plan semanal de ejercicios" />
         <item
+            android:id="@+id/nav_entrenador_personal"
+            android:icon="@drawable/af_tv"
+            android:title="Entrenador personal" />
+        <item
             android:id="@+id/nav_tareavida"
             android:icon="@drawable/af_tv"
             android:title="@string/actividad_fisica" />
