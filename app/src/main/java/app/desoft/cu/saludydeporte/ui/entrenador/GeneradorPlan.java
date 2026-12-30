@@ -26,11 +26,22 @@ public final class GeneradorPlan {
             int tipo = i % 3;
             StringBuilder s = new StringBuilder();
             s.append(diasElegidos[i]).append(" · ").append(horario).append("\n");
-            if (tipo == 0 || dias == 1) {
-                s.append("Actividad aeróbica de bajo impacto: caminar a ritmo cómodo, ")
-                        .append("bicicleta estática suave o baile tranquilo. ")
+            boolean objetivoMovilidad = perfil.getObjetivo()
+                    == PerfilPracticante.Objetivo.MOVILIDAD_FLEXIBILIDAD;
+            boolean objetivoFuerza = perfil.getObjetivo() == PerfilPracticante.Objetivo.FUERZA;
+            boolean sesionFuerza = objetivoFuerza
+                    ? (dias <= 2 || i == 0 || i == 2)
+                    : (perfil.getObjetivo() != PerfilPracticante.Objetivo.RESISTENCIA && tipo == 1);
+            boolean sesionMovilidad = objetivoMovilidad
+                    || (!objetivoFuerza && tipo == 2);
+
+            if (sesionMovilidad) {
+                s.append("Movilidad y recuperación activa: movilidad suave de hombros, ")
+                        .append("cadera y tobillos, equilibrio con apoyo y paseo cómodo. ")
                         .append(minutosAerobicos).append(" min.");
-            } else if (tipo == 1) {
+            } else if (sesionFuerza) {
+                int series = principiante ? 1 : 2;
+                int repeticiones = principiante ? 8 : (ocasional ? 10 : 12);
                 s.append("Fuerza general: sentarse y levantarse de una silla, ")
                         .append("flexiones contra la pared, elevaciones de talones y ");
                 if (perfil.tieneEquipamiento()) {
@@ -38,10 +49,11 @@ public final class GeneradorPlan {
                 } else {
                     s.append("remo con una botella ligera. ");
                 }
-                s.append("1–2 series de 8–12 repeticiones, sin llegar al agotamiento.");
+                s.append(series).append(" series de ").append(repeticiones)
+                        .append(" repeticiones, con movimientos controlados y sin llegar al agotamiento.");
             } else {
-                s.append("Movilidad y recuperación activa: movilidad suave de hombros, ")
-                        .append("cadera y tobillos, equilibrio con apoyo y paseo cómodo. ")
+                s.append("Actividad aeróbica de bajo impacto: caminar a ritmo cómodo, ")
+                        .append("bicicleta estática suave o baile tranquilo. ")
                         .append(minutosAerobicos).append(" min.");
             }
             s.append("\nEnfoque de la sesión: ").append(enfoque(perfil.getObjetivo()));
