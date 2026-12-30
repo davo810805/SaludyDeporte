@@ -15,6 +15,42 @@
         <!-- Customize your theme here. -->
     </style>
 
+    <style name="EntrenadorSection">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">18dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textColor">@color/azuloscuro</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="EntrenadorLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textColor">@color/azuloscuro</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="EntrenadorInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/azulmasoscuro</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="EntrenadorCheck">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/azulmasoscuro</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
     <style name="DrawerMenuText" parent="@android:style/TextAppearance.Material">
         <item name="android:textSize">18sp</item>
         <item name="android:textColor">@color/black</item>
